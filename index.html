@@ -1,1124 +1,2611 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>BLACKSTONE LODGE — PRIVATE RETREAT · CLARKS SUMMIT, PA</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@300;400;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --f-head: "Chicago","Charcoal","Overpass","Helvetica Neue","Arial",sans-serif;
-      --f-body: "Geneva","Overpass","Helvetica Neue","Arial",sans-serif;
-      --f-mono: "Monaco","Share Tech Mono","Courier New",monospace;
-
-      /* LIGHT BROWN LODGE — warm parchment, caramel, tan throughout */
-      --bg:      #c8a878;
-      --bg2:     #d4b688;
-      --g1:      #4a8c2a;
-      --g2:      #3a7020;
-      --g3:      #2c5516;
-      --g-pale:  rgba(74,140,42,0.12);
-      --glow:    rgba(74,140,42,0.30);
-      --glow2:   rgba(74,140,42,0.14);
-
-      /* CRISP WHITE GLASS over warm brown background */
-      --glass:   rgba(255, 255, 255, 0.68);
-      --glass2:  rgba(255, 255, 255, 0.50);
-      --glass3:  rgba(255, 255, 255, 0.32);
-      --border:  rgba(255, 255, 255, 0.82);
-      --border2: rgba(255, 255, 255, 0.45);
-
-      --blur:    blur(32px) saturate(1.7);
-      --blur2:   blur(20px) saturate(1.5);
-
-      --shadow:    0 8px 40px rgba(100, 65, 15, 0.20);
-      --shadow-lg: 0 24px 70px rgba(80, 50, 10, 0.28);
-      --shadow-g:  0 8px 40px rgba(74,140,42,0.20);
-
-      /* TEXT — deep brown on light background */
-      --ink:   #2c1a06;
-      --ink2:  #5a3a14;
-      --ink3:  #8a6030;
-      --ink4:  #b08848;
-
-      --r: 18px; --r2: 12px; --r3: 50px;
-    }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--f-body); font-weight: 400;
-      color: var(--ink); background: var(--bg); overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── BACKDROP ── */
-    .backdrop {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background:
-        radial-gradient(ellipse 85% 55% at 12%  0%,  rgba(220, 175, 105, 0.75) 0%, transparent 55%),
-        radial-gradient(ellipse 55% 65% at 90% 10%,  rgba(195, 155,  85, 0.60) 0%, transparent 55%),
-        radial-gradient(ellipse 45% 55% at 50% 95%,  rgba(210, 165,  95, 0.65) 0%, transparent 55%),
-        radial-gradient(ellipse 60% 40% at  0% 62%,  rgba(200, 160,  90, 0.58) 0%, transparent 50%),
-        radial-gradient(ellipse 38% 48% at 72% 52%,  rgba(155, 185,  80, 0.25) 0%, transparent 50%),
-        linear-gradient(158deg, #d4b07a 0%, #c8a468 35%, #cca870 65%, #d2ae7a 100%);
-      animation: bgPulse 24s ease-in-out infinite alternate;
-    }
-    @keyframes bgPulse { from{filter:hue-rotate(0deg) brightness(1.0);} to{filter:hue-rotate(5deg) brightness(1.05);} }
-
-    .orb { position:fixed; border-radius:50%; filter:blur(110px); opacity:0.45; pointer-events:none; z-index:0; animation:orbF linear infinite; }
-    .orb-a{width:720px;height:720px;background:radial-gradient(circle,#e8c888,#c09858);top:-200px;left:-160px;animation-duration:32s;}
-    .orb-b{width:520px;height:520px;background:radial-gradient(circle,#b8d878,#8aae48);top:35%;right:-100px;animation-duration:26s;animation-delay:-10s;}
-    .orb-c{width:420px;height:420px;background:radial-gradient(circle,#dfc080,#b89050);bottom:0;left:28%;animation-duration:38s;animation-delay:-18s;}
-    @keyframes orbF{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(50px,-60px) scale(1.06);}66%{transform:translate(-35px,35px) scale(0.94);}}
-
-    .page { position:relative; z-index:1; }
-
-    /* ── NAV ── */
-    .nav {
-      position:fixed; top:0; left:0; right:0; z-index:200; padding:0 48px; height:64px;
-      display:flex; align-items:center; justify-content:space-between;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter:var(--blur); -webkit-backdrop-filter:var(--blur);
-      border-bottom:1px solid rgba(255,255,255,0.90);
-      box-shadow:0 2px 24px rgba(120, 75, 20, 0.15);
-    }
-    .nav-brand { font-family:var(--f-head); font-size:1.1rem; font-weight:800; letter-spacing:0.15em; text-transform:uppercase; color:var(--ink); text-decoration:none; }
-    .nav-brand span { color:var(--g1); }
-    .nav-links { display:flex; gap:32px; list-style:none; }
-    .nav-links a { font-family:var(--f-head); font-size:0.65rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; text-decoration:none; color:var(--ink3); transition:color 0.2s; }
-    .nav-links a:hover { color:var(--g1); }
-    .nav-book {
-      display:inline-flex; align-items:center; gap:8px;
-      background:linear-gradient(135deg,var(--g1),var(--g2)); color:#fff; border:none; border-radius:var(--r3);
-      padding:10px 22px; font-family:var(--f-head); font-size:0.65rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase;
-      cursor:pointer; text-decoration:none; box-shadow:0 4px 20px var(--glow); transition:transform 0.2s,box-shadow 0.2s;
-    }
-    .nav-book:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--glow);}
-
-    /* ── HERO ── */
-    .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:130px 24px 60px;text-align:center;}
-    .hero-eyebrow {
-      display:inline-flex; align-items:center; gap:10px; background:var(--glass2);
-      backdrop-filter:var(--blur2); -webkit-backdrop-filter:var(--blur2); border:1px solid var(--border); border-radius:var(--r3);
-      padding:7px 22px; margin-bottom:28px; font-family:var(--f-mono); font-size:0.66rem; letter-spacing:0.18em; text-transform:uppercase;
-      color:var(--g2); box-shadow:0 2px 18px rgba(120,70,15,0.15); animation:fadeIn 0.9s ease both;
-    }
-    .dot{width:7px;height:7px;background:var(--g1);border-radius:50%;animation:blink 2.2s infinite;flex-shrink:0;}
-    @keyframes blink{0%,100%{box-shadow:0 0 0 0 rgba(74,140,42,0.7);}50%{box-shadow:0 0 0 8px rgba(74,140,42,0);}}
-
-    .hero-h1 {
-      font-family:var(--f-head); font-weight:900; text-transform:uppercase;
-      font-size:clamp(2.6rem,8vw,7.5rem); line-height:1.0; letter-spacing:0.06em; margin-bottom:22px;
-      color:var(--ink); animation:fadeUp 1s ease 0.1s both;
-    }
-    .hero-h1 span{color:var(--g1);}
-
-    .hero-between {
-      display:inline-flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:center;
-      background:rgba(255,255,255,0.55); border:1px solid rgba(255,255,255,0.80); border-radius:var(--r3);
-      padding:10px 28px; margin-bottom:28px; font-family:var(--f-head); font-size:0.70rem;
-      font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink2); animation:fadeUp 1s ease 0.2s both;
-    }
-    .hero-between strong{color:var(--g1);} .hero-between .sep{color:var(--g3);}
-    .hero-lead{max-width:580px;font-family:var(--f-body);font-size:1.05rem;font-weight:400;line-height:1.78;color:var(--ink2);margin-bottom:40px;animation:fadeUp 1s ease 0.3s both;}
-    .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:fadeUp 1s ease 0.4s both;margin-bottom:60px;}
-
-    .btn-primary {
-      display:inline-flex; align-items:center; gap:9px;
-      background:linear-gradient(135deg,var(--g1),var(--g2)); color:#fff; border-radius:var(--r3); padding:14px 36px;
-      font-family:var(--f-head); font-size:0.70rem; font-weight:800; letter-spacing:0.16em; text-transform:uppercase;
-      text-decoration:none; box-shadow:0 6px 30px var(--glow); transition:transform 0.25s,box-shadow 0.25s;
-    }
-    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px var(--glow);}
-    .btn-outline {
-      display:inline-flex; align-items:center; gap:9px;
-      background:rgba(255,255,255,0.75); color:var(--ink); backdrop-filter:var(--blur2); -webkit-backdrop-filter:var(--blur2);
-      border:1.5px solid rgba(255,255,255,0.90); border-radius:var(--r3); padding:14px 36px;
-      font-family:var(--f-head); font-size:0.70rem; font-weight:800; letter-spacing:0.16em; text-transform:uppercase;
-      text-decoration:none; box-shadow:0 4px 20px rgba(100,60,10,0.15); transition:background 0.2s,transform 0.25s;
-    }
-    .btn-outline:hover{background:rgba(255,255,255,0.95);transform:translateY(-3px);}
-
-    /* ── GALLERY ── */
-    .gallery-wrap{width:100%;max-width:1200px;margin:0 auto;animation:fadeUp 1.1s ease 0.5s both;}
-    .gallery-grid{
-      display:grid; grid-template-columns:repeat(12,1fr); grid-template-rows:280px 200px 220px;
-      gap:6px; border-radius:22px; overflow:hidden; box-shadow:var(--shadow-lg);
-    }
-    .g-cell{overflow:hidden;background:var(--glass);position:relative;}
-    .g-cell img{
-      width:100%;height:100%;object-fit:cover;display:block;
-      transition:transform 0.5s ease, opacity 0.4s ease;
-      opacity:0;
-    }
-    .g-cell img.loaded{opacity:1;}
-    .g-cell img.error-hide{display:none;}
-    .g-cell:hover img.loaded{transform:scale(1.06);}
-    .g-placeholder{
-      position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-      font-family:var(--f-mono);font-size:0.60rem;letter-spacing:0.1em;text-transform:uppercase;
-      color:var(--ink3);background:rgba(200,165,105,0.45);gap:8px;
-    }
-    .g-placeholder .pi{font-size:2rem;}
-    .g-label{
-      position:absolute;bottom:10px;left:10px;background:rgba(255,255,255,0.82);
-      backdrop-filter:blur(8px);border-radius:8px;padding:4px 10px;
-      font-family:var(--f-mono);font-size:0.60rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink2);
-      pointer-events:none; z-index:2;
-    }
-    .gc-1{grid-column:1/8;grid-row:1;} .gc-2{grid-column:8/13;grid-row:1;}
-    .gc-3{grid-column:1/5;grid-row:2;} .gc-4{grid-column:5/9;grid-row:2;} .gc-5{grid-column:9/13;grid-row:2;}
-    .gc-6{grid-column:1/5;grid-row:3;} .gc-7{grid-column:5/9;grid-row:3;} .gc-8{grid-column:9/13;grid-row:3;}
-
-    /* ── PHOTO NOTICE BANNER ── */
-    .photo-notice {
-      max-width:1200px; margin:16px auto 0; padding:0 24px;
-    }
-    .photo-notice-inner {
-      background:rgba(78,203,126,0.10); border:1px solid rgba(78,203,126,0.25); border-radius:var(--r2);
-      padding:12px 20px; display:flex; align-items:center; gap:12px;
-      font-family:var(--f-mono); font-size:0.65rem; letter-spacing:0.08em; color:var(--ink2);
-    }
-    .photo-notice-inner .ni{color:var(--g1);font-size:1rem;}
-
-    /* ── LOCATION BANNER ── */
-    .loc-banner{padding:0 24px;margin-top:60px;}
-    .loc-inner{
-      max-width:940px; margin:0 auto; background:var(--glass);
-      backdrop-filter:var(--blur); -webkit-backdrop-filter:var(--blur);
-      border:1px solid var(--border); border-radius:var(--r); box-shadow:var(--shadow-lg); padding:28px 40px;
-      display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:0;
-    }
-    .lc{display:flex;flex-direction:column;align-items:center;padding:0 28px;}
-    .lc-name{font-family:var(--f-head);font-size:1.05rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink);}
-    .lc-sub{font-family:var(--f-mono);font-size:0.60rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-top:4px;}
-    .lc-mid{display:flex;flex-direction:column;align-items:center;padding:0 22px;border-left:1px solid var(--border);border-right:1px solid var(--border);}
-    .lc-chip{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-radius:var(--r2);padding:10px 28px;text-align:center;}
-    .lc-chip-name{font-family:var(--f-head);font-size:0.92rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;}
-    .lc-chip-sub{font-family:var(--f-mono);font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;opacity:0.85;margin-top:3px;}
-    .lc-arr{font-size:1.2rem;color:var(--g1);padding:0 10px;}
-
-    /* ── SECTIONS ── */
-    section{padding:90px 24px;}
-    .si{max-width:1200px;margin:0 auto;}
-    .s-label{font-family:var(--f-mono);font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--g1);margin-bottom:12px;}
-    .s-title{font-family:var(--f-head);font-weight:800;font-size:clamp(1.8rem,4vw,3rem);line-height:1.1;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:18px;color:var(--ink);}
-    .s-title span{color:var(--g1);}
-    .s-body{font-family:var(--f-body);font-size:1.02rem;font-weight:400;line-height:1.80;color:var(--ink2);max-width:580px;}
-
-    /* ── STATS ── */
-    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:50px;}
-    .stat{
-      background:var(--glass); backdrop-filter:var(--blur2); -webkit-backdrop-filter:var(--blur2);
-      border:1px solid var(--border); border-radius:var(--r); padding:28px 20px;
-      text-align:center; box-shadow:var(--shadow); transition:transform 0.28s,box-shadow 0.28s;
-    }
-    .stat:hover{transform:translateY(-5px);box-shadow:var(--shadow-g);}
-    .stat-n{font-family:var(--f-head);font-size:3rem;font-weight:800;color:var(--g1);line-height:1;}
-    .stat-l{font-family:var(--f-head);font-size:0.62rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink3);margin-top:8px;}
-
-    /* ── FEATURE CARDS ── */
-    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:50px;}
-    .feat{
-      background:var(--glass); backdrop-filter:var(--blur2); -webkit-backdrop-filter:var(--blur2);
-      border:1px solid var(--border); border-radius:var(--r); padding:32px 28px;
-      box-shadow:var(--shadow); position:relative; overflow:hidden; transition:transform 0.28s,box-shadow 0.28s;
-    }
-    .feat:hover{transform:translateY(-5px);box-shadow:var(--shadow-g);}
-    .feat::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--g1),var(--g3));transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
-    .feat:hover::after{transform:scaleX(1);}
-    .feat-icon{font-size:2rem;margin-bottom:16px;display:block;}
-    .feat-name{font-family:var(--f-head);font-size:0.80rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;color:var(--ink);}
-    .feat-desc{font-family:var(--f-body);font-size:0.86rem;font-weight:400;line-height:1.65;color:var(--ink2);}
-
-    /* ── OUTDOOR SPLIT ── */
-    .outdoor-split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
-    .outdoor-imgs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:240px 200px;gap:6px;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-lg);}
-    .outdoor-imgs img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s, opacity 0.4s;opacity:0;}
-    .outdoor-imgs img.loaded{opacity:1;}
-    .outdoor-imgs img:hover{transform:scale(1.05);}
-    .oi-tall{grid-row:span 2;height:100%!important;min-height:448px;}
-    .outdoor-list{margin-top:28px;display:flex;flex-direction:column;}
-    .ol-item{display:flex;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid rgba(160,100,30,0.20);}
-    .ol-item:last-child{border-bottom:none;}
-    .ol-icon{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.60);display:flex;align-items:center;justify-content:center;font-size:0.95rem;flex-shrink:0;}
-    .ol-title{font-family:var(--f-head);font-size:0.65rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink);}
-    .ol-sub{font-family:var(--f-body);font-size:0.80rem;color:var(--ink3);margin-top:2px;}
-
-    /* ── AMENITIES ── */
-    .amenities-cloud{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px;}
-    .a-tag{
-      display:flex; align-items:center; gap:7px; background:var(--glass2);
-      backdrop-filter:var(--blur2); -webkit-backdrop-filter:var(--blur2);
-      border:1px solid var(--border); border-radius:var(--r3); padding:8px 16px;
-      font-family:var(--f-head); font-size:0.60rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;
-      color:var(--ink2); transition:background 0.2s,transform 0.2s,border-color 0.2s;
-    }
-    .a-tag:hover{background:var(--glass);border-color:var(--g1);transform:translateY(-2px);color:var(--g1);}
-
-    /* ── ROOMS ── */
-    .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:50px;}
-    .room-card{
-      background:var(--glass); backdrop-filter:var(--blur2); -webkit-backdrop-filter:var(--blur2);
-      border:1px solid var(--border); border-radius:var(--r); overflow:hidden;
-      box-shadow:var(--shadow); transition:transform 0.28s,box-shadow 0.28s;
-    }
-    .room-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-g);}
-    .room-img-wrap{height:220px;overflow:hidden;background:var(--glass2);position:relative;display:flex;align-items:center;justify-content:center;}
-    .room-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s,opacity 0.4s;opacity:0;}
-    .room-img-wrap img.loaded{opacity:1;}
-    .room-card:hover .room-img-wrap img{transform:scale(1.08);}
-    .room-ph{font-family:var(--f-mono);font-size:0.60rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);text-align:center;padding:20px;}
-    .room-info{padding:20px 22px 24px;}
-    .room-name{font-family:var(--f-head);font-size:0.80rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink);margin-bottom:6px;}
-    .room-bed{font-family:var(--f-mono);font-size:0.72rem;letter-spacing:0.08em;color:var(--ink3);}
-
-    /* ── DIVIDER ── */
-    .divider{display:flex;align-items:center;gap:16px;margin:50px 0 0;}
-    .divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(160,100,30,0.25);}
-    .divider-text{font-family:var(--f-mono);font-size:0.60rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink3);white-space:nowrap;}
-
-    /* ── ACCORDION ── */
-    .acc-group{display:flex;flex-direction:column;gap:8px;margin-top:44px;}
-    .acc-item{
-      background:var(--glass); backdrop-filter:var(--blur2); -webkit-backdrop-filter:var(--blur2);
-      border:1px solid var(--border); border-radius:var(--r); overflow:hidden;
-      transition:box-shadow 0.3s,border-color 0.3s;
-    }
-    .acc-item.open{box-shadow:var(--shadow-g);border-color:rgba(74,140,42,0.45);}
-    .acc-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;padding:18px 26px;background:transparent;border:none;cursor:pointer;text-align:left;gap:16px;}
-    .acc-trigger:hover .acc-name{color:var(--g1);}
-    .acc-left{display:flex;align-items:center;gap:16px;}
-    .acc-vis{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;}
-    .acc-vis.ski {background:linear-gradient(135deg,rgba(130,185,240,0.35),rgba(90,150,215,0.20));border:1px solid rgba(130,185,240,0.40);}
-    .acc-vis.water{background:linear-gradient(135deg,rgba(90,200,230,0.35),rgba(55,165,205,0.20));border:1px solid rgba(90,200,230,0.40);}
-    .acc-vis.hike {background:linear-gradient(135deg,rgba(100,175,60,0.35),rgba(70,140,35,0.20));border:1px solid rgba(100,175,60,0.40);}
-    .acc-vis.hist {background:linear-gradient(135deg,rgba(215,170,70,0.38),rgba(180,130,38,0.22));border:1px solid rgba(215,170,70,0.45);}
-    .acc-vis.arts {background:linear-gradient(135deg,rgba(210,130,240,0.32),rgba(168,88,210,0.18));border:1px solid rgba(210,130,240,0.38);}
-    .acc-vis.lake {background:linear-gradient(135deg,rgba(70,195,158,0.35),rgba(42,158,118,0.20));border:1px solid rgba(70,195,158,0.40);}
-    .acc-vis.food {background:linear-gradient(135deg,rgba(235,185,65,0.38),rgba(200,148,35,0.22));border:1px solid rgba(235,185,65,0.45);}
-    .acc-vis.event{background:linear-gradient(135deg,rgba(240,120,170,0.32),rgba(200,80,138,0.18));border:1px solid rgba(240,120,170,0.38);}
-    .acc-vis.prop {background:linear-gradient(135deg,rgba(200,155,70,0.38),rgba(165,118,40,0.22));border:1px solid rgba(200,155,70,0.45);}
-    .acc-meta{display:flex;flex-direction:column;gap:2px;}
-    .acc-dist{
-      display:inline-block;background:rgba(74,140,42,0.15);color:var(--g2);border-radius:50px;
-      padding:2px 10px;font-family:var(--f-mono);font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;width:fit-content;
-    }
-    .acc-name{font-family:var(--f-head);font-size:0.78rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink);transition:color 0.2s;}
-    .acc-short{font-family:var(--f-body);font-size:0.80rem;color:var(--ink3);}
-    .acc-arrow{
-      width:30px;height:30px;display:flex;align-items:center;justify-content:center;
-      border-radius:50%;background:rgba(255,255,255,0.65);flex-shrink:0;
-      font-family:var(--f-head);font-size:1.2rem;font-weight:800;color:var(--g2);
-      transition:transform 0.3s,background 0.2s;line-height:1;
-    }
-    .acc-item.open .acc-arrow{transform:rotate(45deg);background:var(--g1);color:#fff;}
-    .acc-body{height:0;overflow:hidden;transition:height 0.38s cubic-bezier(0.4,0,0.2,1);}
-    .acc-inner{padding:0 26px 26px;border-top:1px solid rgba(160,100,30,0.18);}
-    .acc-inner-pad{padding-top:20px;display:flex;flex-direction:column;gap:14px;}
-    .acc-desc{font-family:var(--f-body);font-size:0.90rem;line-height:1.75;color:var(--ink2);}
-    .acc-bullets{display:flex;flex-direction:column;gap:5px;}
-    .acc-bullet{display:flex;align-items:flex-start;gap:10px;font-family:var(--f-body);font-size:0.84rem;color:var(--ink2);}
-    .acc-bullet::before{content:"›";color:var(--g1);font-size:1.1rem;line-height:1.3;flex-shrink:0;}
-    .acc-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;}
-    .acc-link{
-      display:inline-flex;align-items:center;gap:8px;
-      background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-radius:var(--r3);
-      padding:10px 22px;font-family:var(--f-head);font-size:0.62rem;font-weight:800;
-      letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;
-      box-shadow:0 4px 16px var(--glow);transition:transform 0.2s,box-shadow 0.2s;
-    }
-    .acc-link:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--glow);}
-    .acc-link-ghost{
-      display:inline-flex;align-items:center;gap:8px;
-      background:rgba(255,255,255,0.75);color:var(--ink2);border:1.5px solid rgba(255,255,255,0.90);border-radius:var(--r3);
-      padding:10px 22px;font-family:var(--f-head);font-size:0.62rem;font-weight:800;
-      letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;transition:background 0.2s,border-color 0.2s;
-    }
-    .acc-link-ghost:hover{background:rgba(255,255,255,0.95);border-color:var(--g1);color:var(--g2);}
-
-    /* ── SEASONS ── */
-    .seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:50px;}
-    .season-card{
-      background:var(--glass);backdrop-filter:var(--blur2);-webkit-backdrop-filter:var(--blur2);
-      border:1px solid var(--border);border-radius:var(--r);padding:28px 22px;box-shadow:var(--shadow);text-align:center;
-    }
-    .season-icon{font-size:1.9rem;margin-bottom:14px;display:block;}
-    .season-name{font-family:var(--f-head);font-size:0.78rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink);margin-bottom:12px;}
-    .season-items{font-family:var(--f-body);font-size:0.82rem;line-height:1.80;color:var(--ink2);}
-
-    /* ── CTA ── */
-    .cta-wrap{padding:80px 24px;}
-    .cta-card{
-      max-width:860px;margin:0 auto;text-align:center;
-      background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-      border:1px solid var(--border);border-radius:28px;padding:72px 60px;
-      box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
-    }
-    .cta-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(74,140,42,0.10) 0%,transparent 65%);pointer-events:none;}
-    .cta-body{font-family:var(--f-body);font-size:1.02rem;line-height:1.78;color:var(--ink2);margin:16px auto 34px;max-width:560px;}
-    .cta-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:38px;}
-    .cta-chip{
-      display:flex;align-items:center;gap:7px;
-      background:rgba(255,255,255,0.72);border:1.5px solid rgba(255,255,255,0.90);border-radius:50px;padding:8px 18px;
-      font-family:var(--f-head);font-size:0.60rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink2);
-    }
-
-    /* ── FOOTER ── */
-    footer{
-      background:rgba(255, 255, 255, 0.95);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-      border-top:1px solid rgba(255,255,255,1);padding:34px 48px;
-      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
-      box-shadow:0 -4px 24px rgba(120,70,15,0.12);
-    }
-    .footer-brand{font-family:var(--f-head);font-size:1.05rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink);}
-    .footer-brand span{color:var(--g1);}
-    .footer-info{font-family:var(--f-mono);font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);text-align:center;line-height:1.8;}
-    .footer-cta{font-family:var(--f-head);font-size:0.62rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--g2);text-decoration:none;}
-    .footer-cta:hover{text-decoration:underline;color:var(--g1);}
-
-    /* ── REVEAL ── */
-    .reveal{opacity:0;transform:translateY(30px);transition:opacity 0.75s ease,transform 0.75s ease;}
-    .reveal.in{opacity:1;transform:translateY(0);}
-    .reveal-d1{transition-delay:0.07s;}.reveal-d2{transition-delay:0.14s;}
-    .reveal-d3{transition-delay:0.21s;}.reveal-d4{transition-delay:0.28s;}
-
-    @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
-
-    /* ── RESPONSIVE ── */
-    @media(max-width:1000px){
-      .nav-links{display:none;}.nav{padding:0 20px;}
-      .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:220px 170px 170px 170px;}
-      .gc-1{grid-column:1/3;grid-row:1;}.gc-2{grid-column:1/3;grid-row:2;}
-      .gc-3{grid-column:1;grid-row:3;}.gc-4{grid-column:2;grid-row:3;}
-      .gc-5{grid-column:1;grid-row:4;}.gc-6{grid-column:2;grid-row:4;}.gc-7,.gc-8{display:none;}
-      .stats{grid-template-columns:1fr 1fr;}.features{grid-template-columns:1fr;}
-      .rooms{grid-template-columns:1fr;}.outdoor-split{grid-template-columns:1fr;}
-      .about-2col{grid-template-columns:1fr!important;}.seasons{grid-template-columns:1fr 1fr;}
-      .loc-inner{flex-direction:column;}.lc-mid{border:none;padding:18px 22px;}
-      .cta-card{padding:50px 26px;}footer{padding:26px 20px;}
-      .outdoor-imgs{grid-template-rows:200px 180px;}.oi-tall{min-height:388px;}
-      .attr-2col{grid-template-columns:1fr!important;}
-    }
-    @media(max-width:600px){
-      .hero-between{flex-direction:column;gap:6px;text-align:center;}
-      .seasons{grid-template-columns:1fr 1fr;}
-      .acc-trigger{padding:14px 16px;}.acc-inner{padding:0 16px 20px;}
-    }
-  </style>
-</head>
-<body>
-
-<div class="backdrop"></div>
-<div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
-
-<div class="page">
-
-<!-- ════ NAV ════ -->
-<nav class="nav">
-  <a class="nav-brand" href="#">BLACK<span>STONE</span> LODGE</a>
-  <ul class="nav-links">
-    <li><a href="#about">ABOUT</a></li>
-    <li><a href="#rooms">ROOMS</a></li>
-    <li><a href="#outdoors">OUTDOORS</a></li>
-    <li><a href="#explore">EXPLORE NEPA</a></li>
-  </ul>
-  <a class="nav-book" href="https://www.airbnb.com/rooms/1502122010464597511" target="_blank" rel="noopener">BOOK ON AIRBNB</a>
-</nav>
-
-<!-- ════ HERO ════ -->
-<section class="hero">
-  <div class="hero-eyebrow"><span class="dot"></span>PRIVATE RETREAT · CLARKS SUMMIT, PA · 5 ACRES</div>
-  <h1 class="hero-h1">WELCOME TO<br><span>BLACKSTONE LODGE</span></h1>
-  <div class="hero-between">
-    <strong>⛷ MONTAGE MOUNTAIN</strong><span class="sep">——</span>
-    <span>YOUR NEPA BASECAMP</span>
-    <span class="sep">——</span><strong>🏔 ELK MOUNTAIN ⛷</strong>
-  </div>
-  <p class="hero-lead">Five secluded acres in the heart of Northeastern Pennsylvania — with a sparkling pool, kayaking pond, chef's kitchen, and total privacy. The perfect base between two world-class ski mountains.</p>
-  <div class="hero-ctas">
-    <a class="btn-primary" href="https://www.airbnb.com/rooms/1502122010464597511" target="_blank" rel="noopener">CHECK AVAILABILITY →</a>
-    <a class="btn-outline" href="#about">EXPLORE THE LODGE</a>
-  </div>
-
-  <!-- GALLERY — images via wsrv.nl proxy -->
-  <div class="gallery-wrap">
-    <div class="gallery-grid">
-      <div class="g-cell gc-1">
-        <div class="g-placeholder"><span class="pi">🏡</span>THE LODGE</div>
-        <img data-src="https://wsrv.nl/?url=a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/2d765670-a096-45ae-bacc-71898e1b9e03.png&w=1200&output=jpg&q=85" alt="BlackStone Lodge exterior"/>
-        <span class="g-label">THE LODGE</span>
-      </div>
-      <div class="g-cell gc-2">
-        <div class="g-placeholder"><span class="pi">🚣</span>POND & KAYAKS</div>
-        <img data-src="https://wsrv.nl/?url=a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/d10aeeb3-0316-4152-b5af-277e9db36e9c.png&w=800&output=jpg&q=85" alt="Private pond and kayaks"/>
-        <span class="g-label">POND & KAYAKS</span>
-      </div>
-      <div class="g-cell gc-3">
-        <div class="g-placeholder"><span class="pi">🏊</span>POOL</div>
-        <img data-src="https://wsrv.nl/?url=a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/6d362fa8-4e42-4788-9f94-6fa22ecfa757.png&w=600&output=jpg&q=85" alt="Outdoor pool"/>
-        <span class="g-label">POOL</span>
-      </div>
-      <div class="g-cell gc-4">
-        <div class="g-placeholder"><span class="pi">🛋</span>LIVING ROOM</div>
-        <img data-src="https://wsrv.nl/?url=a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/a1ab7ff2-cfa5-4bab-bd4e-b60a0b6dcd4a.png&w=600&output=jpg&q=85" alt="Living room"/>
-        <span class="g-label">LIVING ROOM</span>
-      </div>
-      <div class="g-cell gc-5">
-        <div class="g-placeholder"><span class="pi">🍳</span>KITCHEN</div>
-        <img data-src="https://wsrv.nl/?url=a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/e1340816-283b-445b-a08a-fea9cf5f9dc8.png&w=600&output=jpg&q=85" alt="Chef's kitchen"/>
-        <span class="g-label">CHEF'S KITCHEN</span>
-      </div>
-      <div class="g-cell gc-6">
-        <div class="g-placeholder"><span class="pi">👑</span>MASTER SUITE</div>
-        <img data-src="https://wsrv.nl/?url=a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/40dc6362-4a7f-4bae-8dad-03a21ed892e5.jpeg&w=600&output=jpg&q=85" alt="Master suite"/>
-        <span class="g-label">MASTER SUITE</span>
-      </div>
-      <div class="g-cell gc-7">
-        <div class="g-placeholder"><span class="pi">🛏</span>BEDROOM 2</div>
-        <img data-src="https://wsrv.nl/?url=a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/3f69ff3a-0a86-4b38-bad3-e4d370dd1b13.jpeg&w=600&output=jpg&q=85" alt="Bedroom 2"/>
-        <span class="g-label">BEDROOM 2</span>
-      </div>
-      <div class="g-cell gc-8">
-        <div class="g-placeholder"><span class="pi">🛏</span>BEDROOM 3</div>
-        <img data-src="https://wsrv.nl/?url=a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/db99c05c-0fba-476c-85ae-6d80ce4004cb.jpeg&w=600&output=jpg&q=85" alt="Bedroom 3"/>
-        <span class="g-label">BEDROOM 3</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ LOCATION BANNER ════ -->
-<div class="loc-banner reveal">
-  <div class="loc-inner">
-    <div class="lc"><div class="lc-name">⛷ MONTAGE MTN</div><div class="lc-sub">SKI RESORT & WATERPARK · ~10 MIN</div></div>
-    <div class="lc-arr">←</div>
-    <div class="lc-mid">
-      <div class="lc-chip"><div class="lc-chip-name">📍 BLACKSTONE LODGE</div><div class="lc-chip-sub">YOUR PRIVATE NEPA RETREAT</div></div>
-    </div>
-    <div class="lc-arr">→</div>
-    <div class="lc"><div class="lc-name">🏔 ELK MOUNTAIN</div><div class="lc-sub">PREMIER SKI DESTINATION · ~30 MIN</div></div>
-  </div>
-</div>
-
-<!-- ════ ABOUT ════ -->
-<section id="about">
-  <div class="si">
-    <div class="about-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;">
-      <div>
-        <p class="s-label reveal">ABOUT THE PROPERTY</p>
-        <h2 class="s-title reveal">FIVE PRIVATE ACRES,<br><span>COMPLETELY YOURS</span></h2>
-        <p class="s-body reveal">Escape to a truly private 5-acre sanctuary where the only neighbors are white-tailed deer and birdsong. BlackStone Lodge offers rare seclusion with polished comfort — the ideal base for family gatherings, milestone celebrations, or simply stepping away from it all.</p>
-        <p class="s-body reveal" style="margin-top:18px;">Pool, hot-tub jacuzzi, serene kayaking pond stocked with fish, chef-caliber kitchen, 5G WiFi, EV charging, and a private loft. Tables and chairs for 50 available on request.</p>
-      </div>
-      <div class="stats">
-        <div class="stat reveal reveal-d1"><div class="stat-n">5</div><div class="stat-l">PRIVATE ACRES</div></div>
-        <div class="stat reveal reveal-d2"><div class="stat-n">8</div><div class="stat-l">MAX GUESTS</div></div>
-        <div class="stat reveal reveal-d3"><div class="stat-n">3</div><div class="stat-l">BEDROOMS</div></div>
-        <div class="stat reveal reveal-d4"><div class="stat-n">50</div><div class="stat-l">EVENT CAPACITY</div></div>
-      </div>
-    </div>
-
-    <div class="divider reveal"><span class="divider-text">PROPERTY FEATURES</span></div>
-    <div class="acc-group">
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis prop">🏊</div><div class="acc-meta"><div class="acc-name">POOL & JACUZZI</div><div class="acc-short">Sparkling outdoor pool + hot-tub jacuzzi on 5 private acres</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">The centrepiece of BlackStone Lodge's outdoor living. A sparkling private pool paired with a bubbling hot-tub jacuzzi — perfect for unwinding after a day on the mountain, poolside events, or late-night stargazing soaks.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">Completely private — no shared pool, no schedules, no strangers</div>
-            <div class="acc-bullet">Pool available for events and group gatherings up to 50 guests</div>
-            <div class="acc-bullet">Jacuzzi ideal for apres-ski recovery and evening relaxation</div>
-            <div class="acc-bullet">Safe and family-friendly with level access throughout</div>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis prop">🚣</div><div class="acc-meta"><div class="acc-name">KAYAKING POND & DOCK</div><div class="acc-short">Private stocked fishing pond + kayaks + dock included</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">A serene private pond sits at the heart of the property — stocked with fish, equipped with a dock, and ready with kayaks. No crowds, no boat traffic — just you and the water any time of day.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">Kayaks included — launch anytime from the private dock</div>
-            <div class="acc-bullet">Pond stocked with fish — cast a line at sunrise or sunset</div>
-            <div class="acc-bullet">Dock perfect for sitting, watching wildlife, or morning coffee</div>
-            <div class="acc-bullet">More kayaks available for larger groups upon request</div>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis prop">🍳</div><div class="acc-meta"><div class="acc-name">CHEF'S KITCHEN</div><div class="acc-short">Fully equipped, modern appliances, open-plan dining</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">A spacious chef-caliber kitchen with everything needed to cook for the whole crew. Open-plan design flows seamlessly into the dining room — perfect for family breakfasts, group dinners, or catering your private event.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">Full modern appliance suite — range, oven, refrigerator, dishwasher</div>
-            <div class="acc-bullet">Premium cookware, bakeware, and utensils all provided</div>
-            <div class="acc-bullet">Open-plan dining room seats the full group comfortably</div>
-            <div class="acc-bullet">Natural light and peaceful views from the kitchen and dining areas</div>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis prop">📶</div><div class="acc-meta"><div class="acc-name">5G WIFI & WORKSPACE</div><div class="acc-short">Blazing-fast internet + dedicated desk throughout property</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">Stay connected at lightning speed with 5G WiFi blanketing the entire property indoors and outdoors. A dedicated workspace means you can work remotely while truly escaping the ordinary.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">5G internet throughout the house and outdoor areas</div>
-            <div class="acc-bullet">Dedicated workspace with desk and power access</div>
-            <div class="acc-bullet">Smart TVs with streaming services in living areas and bedrooms</div>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis prop">⚡</div><div class="acc-meta"><div class="acc-name">EV CHARGING</div><div class="acc-short">On-site electric vehicle charger — charge overnight, leave full</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">Arrive in your EV and depart fully charged. BlackStone Lodge is one of the few NEPA properties with dedicated EV charging — no range anxiety, no detours, just plug in and enjoy your stay.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">Level 2 EV charger on premises — compatible with most EVs</div>
-            <div class="acc-bullet">Completely free to use during your stay</div>
-            <div class="acc-bullet">Ample flat parking for multiple vehicles including SUVs and trucks</div>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis prop">🎉</div><div class="acc-meta"><div class="acc-name">EVENT HOSTING</div><div class="acc-short">Tables & chairs for 50 on request · perfect for any occasion</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">Reunion, birthday, graduation, wedding party, or corporate retreat — BlackStone Lodge's open grounds and pool area create a stunning private backdrop for events of any scale.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">Tables and chairs for up to 50 guests available upon request</div>
-            <div class="acc-bullet">5 private acres of open grounds for lawn games, dining, or ceremonies</div>
-            <div class="acc-bullet">Pool and pond area as stunning natural event backdrop</div>
-            <div class="acc-bullet">Message host via Airbnb to arrange your event setup in advance</div>
-          </div>
-          <div class="acc-actions">
-            <a class="acc-link" href="https://www.airbnb.com/rooms/1502122010464597511" target="_blank" rel="noopener">INQUIRE VIA AIRBNB →</a>
-          </div>
-        </div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ ROOMS ════ -->
-<section id="rooms" style="padding-top:0;">
-  <div class="si">
-    <p class="s-label reveal">REST & RECHARGE</p>
-    <h2 class="s-title reveal">THREE BEDROOMS,<br><span>TWO FULL BATHS</span></h2>
-    <p class="s-body reveal">Thoughtfully furnished across every room — plus a private loft above the garage for extra space.</p>
-    <div class="rooms">
-      <div class="room-card reveal reveal-d1">
-        <div class="room-img-wrap">
-          <div class="room-ph">👑 MASTER SUITE</div>
-          <img data-src="https://wsrv.nl/?url=a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/40dc6362-4a7f-4bae-8dad-03a21ed892e5.jpeg&w=600&output=jpg&q=85" alt="Master Suite"/>
-        </div>
-        <div class="room-info"><div class="room-name">MASTER SUITE</div><div class="room-bed">👑 1 KING BED</div></div>
-      </div>
-      <div class="room-card reveal reveal-d2">
-        <div class="room-img-wrap">
-          <div class="room-ph">🛏 BEDROOM TWO</div>
-          <img data-src="https://wsrv.nl/?url=a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/3f69ff3a-0a86-4b38-bad3-e4d370dd1b13.jpeg&w=600&output=jpg&q=85" alt="Bedroom 2"/>
-        </div>
-        <div class="room-info"><div class="room-name">BEDROOM TWO</div><div class="room-bed">🛏 1 QUEEN BED</div></div>
-      </div>
-      <div class="room-card reveal reveal-d3">
-        <div class="room-img-wrap">
-          <div class="room-ph">🛏 BEDROOM THREE</div>
-          <img data-src="https://wsrv.nl/?url=a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/db99c05c-0fba-476c-85ae-6d80ce4004cb.jpeg&w=600&output=jpg&q=85" alt="Bedroom 3"/>
-        </div>
-        <div class="room-info"><div class="room-name">BEDROOM THREE</div><div class="room-bed">🛏 1 QUEEN BED</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ OUTDOORS ════ -->
-<section id="outdoors">
-  <div class="si">
-    <div class="outdoor-split">
-      <div>
-        <p class="s-label reveal">THE GROUNDS</p>
-        <h2 class="s-title reveal">YOUR OWN<br><span>PRIVATE NATURE PARK</span></h2>
-        <p class="s-body reveal">Five secluded acres — pool, jacuzzi, fishing pond, kayaks, dock, and open sky in every direction. Entirely yours from arrival to checkout.</p>
-        <div class="outdoor-list reveal">
-          <div class="ol-item"><div class="ol-icon">🏊</div><div><div class="ol-title">OUTDOOR POOL</div><div class="ol-sub">Refresh after a day on the mountain</div></div></div>
-          <div class="ol-item"><div class="ol-icon">♨️</div><div><div class="ol-title">HOT-TUB JACUZZI</div><div class="ol-sub">Unwind under the stars every evening</div></div></div>
-          <div class="ol-item"><div class="ol-icon">🚣</div><div><div class="ol-title">KAYAKING POND + DOCK</div><div class="ol-sub">Serene paddling on your own private water</div></div></div>
-          <div class="ol-item"><div class="ol-icon">🎣</div><div><div class="ol-title">STOCKED FISHING POND</div><div class="ol-sub">Cast a line from the dock anytime</div></div></div>
-          <div class="ol-item"><div class="ol-icon">🌲</div><div><div class="ol-title">5 PRIVATE ACRES</div><div class="ol-sub">Roam freely with zero visible neighbors</div></div></div>
-          <div class="ol-item"><div class="ol-icon">🅿️</div><div><div class="ol-title">FREE PARKING + EV CHARGE</div><div class="ol-sub">Ample space + on-site Level 2 EV charger</div></div></div>
-        </div>
-      </div>
-      <div class="outdoor-imgs reveal">
-        <img class="oi-tall" data-src="https://wsrv.nl/?url=a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/d10aeeb3-0316-4152-b5af-277e9db36e9c.png&w=600&output=jpg&q=85" alt="Private pond"/>
-        <img data-src="https://wsrv.nl/?url=a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/6d362fa8-4e42-4788-9f94-6fa22ecfa757.png&w=500&output=jpg&q=85" alt="Pool"/>
-        <img data-src="https://wsrv.nl/?url=a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/2d765670-a096-45ae-bacc-71898e1b9e03.png&w=500&output=jpg&q=85" alt="Property"/>
-      </div>
-    </div>
-
-    <div style="margin-top:60px;">
-      <p class="s-label reveal">ALL 57 AMENITIES</p>
-      <h2 class="s-title reveal">EVERYTHING INCLUDED,<br><span>NOTHING MISSING</span></h2>
-      <div class="amenities-cloud reveal">
-        <div class="a-tag">🏊 POOL</div><div class="a-tag">♨️ JACUZZI</div><div class="a-tag">🚣 KAYAKS</div>
-        <div class="a-tag">🎣 FISHING POND</div><div class="a-tag">🍳 CHEF'S KITCHEN</div><div class="a-tag">📶 5G WIFI</div>
-        <div class="a-tag">⚡ EV CHARGING</div><div class="a-tag">🅿️ FREE PARKING</div><div class="a-tag">💻 WORKSPACE</div>
-        <div class="a-tag">🌲 5 PRIVATE ACRES</div><div class="a-tag">🔒 TOTAL PRIVACY</div><div class="a-tag">👨‍👩‍👧‍👦 FAMILY FRIENDLY</div>
-        <div class="a-tag">🏠 PRIVATE LOFT</div><div class="a-tag">🎪 EVENT SPACE 50+</div><div class="a-tag">🌅 OPEN SKY VIEWS</div>
-        <div class="a-tag">🛋 OPEN LIVING + DINING</div><div class="a-tag">🛁 2 FULL BATHS</div><div class="a-tag">📷 SECURITY CAMERAS</div>
-        <div class="a-tag">🐟 STOCKED POND</div><div class="a-tag">☀️ NATURAL LIGHT</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ EXPLORE NEPA ════ -->
-<section id="explore" style="padding-top:0;">
-  <div class="si">
-    <div class="attr-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-bottom:50px;">
-      <div>
-        <p class="s-label reveal">EXPLORE THE REGION</p>
-        <h2 class="s-title reveal">NEPA'S BEST<br><span>AT YOUR DOORSTEP</span></h2>
-      </div>
-      <p class="s-body reveal" style="margin-top:14px;">Clarks Summit sits at the heart of Northeastern Pennsylvania — between Montage and Elk Mountain, and within easy reach of spectacular natural and cultural destinations. Click any attraction below to expand details and visit the official website.</p>
-    </div>
-
-    <div class="acc-group">
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis ski">⛷</div><div class="acc-meta"><div class="acc-dist">~10 MIN</div><div class="acc-name">MONTAGE MOUNTAIN SKI RESORT</div><div class="acc-short">27 trails · 1,000 ft vertical · night skiing · terrain parks</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">NEPA's home mountain — 140 skiable acres across 27 trails from beginner to double-black expert. White Lightning is the second-steepest run in the Eastern US. 100% snowmaking, full-mountain night skiing, two terrain parks, and three on-mountain dining venues.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">27 trails: beginner greens through double-black-diamond expert</div>
-            <div class="acc-bullet">1,000 ft vertical drop · 140 skiable acres · summit at 1,960 ft</div>
-            <div class="acc-bullet">100% snowmaking · full-mountain night skiing 7 days/week</div>
-            <div class="acc-bullet">Two terrain parks with beginner to expert features</div>
-            <div class="acc-bullet">Ski school with group and private lessons for all ages</div>
-            <div class="acc-bullet">Slocum Hollow Restaurant & Bar with 22 rotating craft beers</div>
-            <div class="acc-bullet">Indy Pass member · season passes available</div>
-          </div>
-          <div class="acc-actions">
-            <a class="acc-link" href="https://www.montagemountainresorts.com/" target="_blank" rel="noopener">OFFICIAL WEBSITE →</a>
-            <a class="acc-link-ghost" href="https://www.montagemountainresorts.com/experience/" target="_blank" rel="noopener">TRAIL MAP & CONDITIONS</a>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis ski">🏔</div><div class="acc-meta"><div class="acc-dist">~30 MIN</div><div class="acc-name">ELK MOUNTAIN SKI RESORT</div><div class="acc-short">28 trails · 1,000+ ft vertical · premier NEPA skiing</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">Elk Mountain is NEPA's premier ski destination — beloved for consistent natural snowfall, outstanding trail diversity, and a classic family-owned mountain atmosphere in the Endless Mountains region.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">28 ski and snowboard trails from novice to expert</div>
-            <div class="acc-bullet">1,000+ ft vertical drop with strong natural snowfall record</div>
-            <div class="acc-bullet">Family-owned and operated with a beloved local culture</div>
-            <div class="acc-bullet">Ski school, rentals, and on-mountain lodge and dining</div>
-          </div>
-          <div class="acc-actions">
-            <a class="acc-link" href="https://www.elkskiarea.com/" target="_blank" rel="noopener">OFFICIAL WEBSITE →</a>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis water">🌊</div><div class="acc-meta"><div class="acc-dist">~10 MIN</div><div class="acc-name">MONTAGE MOUNTAIN WATERPARK</div><div class="acc-short">Wave pool · Tundra Tornado · lazy river · Memorial Day–Labor Day</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">When the snow melts, Montage Mountain transforms into NEPA's most popular waterpark. Open Memorial Day through Labor Day — wave pool, lazy river, ProSlide Tundra Tornado, mat racers, and dedicated kids' areas.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">Tundra Tornado ProSlide — the signature summer thrill ride</div>
-            <div class="acc-bullet">Wave pool and lazy river for all-day floating</div>
-            <div class="acc-bullet">Kids' areas with gentle slides and splash zones</div>
-            <div class="acc-bullet">Adults-only nights available on select evenings (21+)</div>
-            <div class="acc-bullet">Open Memorial Day – Labor Day · season passes available</div>
-          </div>
-          <div class="acc-actions">
-            <a class="acc-link" href="https://www.montagemountainresorts.com/" target="_blank" rel="noopener">PLAN YOUR VISIT →</a>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis hike">💧</div><div class="acc-meta"><div class="acc-dist">~45 MIN</div><div class="acc-name">RICKETTS GLEN STATE PARK</div><div class="acc-short">22 waterfalls · #1 hike in Pennsylvania · 13,000 acres</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">Ricketts Glen's Falls Trail is rated the #1 hike in Pennsylvania — 22 named waterfalls including the 94-foot Ganoga Falls, through 13,050 acres of old-growth forest. Chosen as one of the top hikes in the East by Backpacker Magazine.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">22 named waterfalls along the 7.2-mile Falls Trail loop</div>
-            <div class="acc-bullet">Ganoga Falls at 94 feet — the park's tallest waterfall</div>
-            <div class="acc-bullet">13,050 acres of old-growth forest and pristine wilderness</div>
-            <div class="acc-bullet">Lake Jean: 245-acre lake with beach, swimming, boating, kayak rentals</div>
-            <div class="acc-bullet">10 modern cabins + 120 campsites available year-round</div>
-          </div>
-          <div class="acc-actions">
-            <a class="acc-link" href="https://www.dcnr.pa.gov/StateParks/FindAPark/RickettsGlenStatePark/" target="_blank" rel="noopener">OFFICIAL PARK PAGE →</a>
-            <a class="acc-link-ghost" href="https://www.alltrails.com/parks/us/pennsylvania/ricketts-glen-state-park" target="_blank" rel="noopener">ALLTRAILS MAPS</a>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis hike">🌳</div><div class="acc-meta"><div class="acc-dist">~20 MIN</div><div class="acc-name">LACKAWANNA STATE PARK</div><div class="acc-short">1,400 acres · 198-acre lake · hiking, fishing, boating</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">NEPA's four-season outdoor escape just 20 minutes away — a 198-acre lake anchoring a 1,400-acre park. Fishing for bass and trout, rowboat rentals, swimming beach, forested trails, and full-hookup camping.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">198-acre lake · rowboat and canoe rentals · swimming beach</div>
-            <div class="acc-bullet">Fishing for largemouth bass, trout, and more</div>
-            <div class="acc-bullet">Miles of hiking and equestrian trails through hardwood forest</div>
-            <div class="acc-bullet">Full campground with cabins and group areas</div>
-          </div>
-          <div class="acc-actions">
-            <a class="acc-link" href="https://www.dcnr.pa.gov/StateParks/FindAPark/LackawannaStatePark/" target="_blank" rel="noopener">OFFICIAL PARK PAGE →</a>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis hike">🏞</div><div class="acc-meta"><div class="acc-dist">~15 MIN</div><div class="acc-name">NAY AUG PARK & GORGE</div><div class="acc-short">Scranton's scenic gorge · zoo · outdoor pool · trails</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">Scranton's beloved 112-acre urban park built around a dramatic gorge carved by Roaring Brook. Overlook bridges, walking trails, a free zoo, outdoor pool, and the Everhart Museum — a great family half-day trip.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">Spectacular gorge overlook bridges and scenic viewpoints</div>
-            <div class="acc-bullet">Nay Aug Zoo — free admission, local and exotic wildlife</div>
-            <div class="acc-bullet">Olympic-size outdoor pool open in summer</div>
-            <div class="acc-bullet">Everhart Museum of natural history and art on-site</div>
-          </div>
-          <div class="acc-actions">
-            <a class="acc-link" href="https://www.scrantonpa.gov/departments/parks-and-recreation/parks/nay-aug-park/" target="_blank" rel="noopener">PARK INFO →</a>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis lake">⛵</div><div class="acc-meta"><div class="acc-dist">~45 MIN</div><div class="acc-name">LAKE WALLENPAUPACK</div><div class="acc-short">5,700 acres · 52 miles of shoreline · boating & lakefront dining</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">One of Pennsylvania's largest lakes — 5,700 acres in the heart of the Pocono Mountains. Boating, fishing, kayaking, jet-skiing, and multiple lakefront restaurants make it a perfect summer day trip.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">5,700 acres of open water with 52 miles of shoreline</div>
-            <div class="acc-bullet">Marina services, boat rentals, and public launch ramps</div>
-            <div class="acc-bullet">Excellent fishing for bass, walleye, pike, and perch</div>
-            <div class="acc-bullet">Multiple lakefront restaurants and waterfront bars</div>
-          </div>
-          <div class="acc-actions">
-            <a class="acc-link" href="https://www.lakewallenpaupack.com/" target="_blank" rel="noopener">EXPLORE THE LAKE →</a>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis hike">🚴</div><div class="acc-meta"><div class="acc-dist">~5 MIN</div><div class="acc-name">HERITAGE EXPLORER TRAIL</div><div class="acc-short">Paved rail-trail · walking, jogging & cycling through Clarks Summit</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">The Lackawanna Heritage Valley Trail runs through Clarks Summit along the old Delaware, Lackawanna & Western Railroad corridor — paved, accessible, and ideal for morning runs, leisurely bike rides, or family walks.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">Paved multi-use trail minutes from BlackStone Lodge</div>
-            <div class="acc-bullet">Connects Clarks Summit, Scranton and surrounding communities</div>
-            <div class="acc-bullet">Historic railroad corridor with interpretive signage throughout</div>
-          </div>
-          <div class="acc-actions">
-            <a class="acc-link" href="https://www.lackawannaheritagevalley.org/" target="_blank" rel="noopener">TRAIL INFO →</a>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis hist">🚂</div><div class="acc-meta"><div class="acc-dist">~20 MIN</div><div class="acc-name">STEAMTOWN NATIONAL HISTORIC SITE</div><div class="acc-short">National Park Service · largest steam locomotive collection in the US</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">A National Park Service site in downtown Scranton preserving one of America's largest steam locomotive collections — set in the original Delaware, Lackawanna & Western Railroad yard. Free with America the Beautiful pass.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">National Park Service — free with America the Beautiful pass</div>
-            <div class="acc-bullet">One of the largest steam locomotive collections in the US</div>
-            <div class="acc-bullet">Working roundhouse and turntable demonstrations</div>
-            <div class="acc-bullet">Excursion train rides available seasonally</div>
-          </div>
-          <div class="acc-actions">
-            <a class="acc-link" href="https://www.nps.gov/stea/" target="_blank" rel="noopener">NPS OFFICIAL PAGE →</a>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis hist">⛏</div><div class="acc-meta"><div class="acc-dist">~20 MIN</div><div class="acc-name">LACKAWANNA COAL MINE TOUR</div><div class="acc-short">300 feet underground · authentic anthracite mine · all ages</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">Descend 300 feet underground into an authentic anthracite coal mine via mine car — a genuinely one-of-a-kind experience that reveals NEPA's industrial heritage in a fascinating, family-friendly way.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">Descend 300 feet underground via mine car guided tour</div>
-            <div class="acc-bullet">Authentic working mine tunnels, chambers, and equipment</div>
-            <div class="acc-bullet">Pennsylvania Anthracite Museum also on-site at McDade Park</div>
-            <div class="acc-bullet">Fun for kids and adults — one of NEPA's most unique experiences</div>
-          </div>
-          <div class="acc-actions">
-            <a class="acc-link" href="https://anthracitemuseum.org/lackawanna-coal-mine-tour/" target="_blank" rel="noopener">PLAN YOUR VISIT →</a>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis arts">🎩</div><div class="acc-meta"><div class="acc-dist">~20 MIN</div><div class="acc-name">HOUDINI MUSEUM & MAGIC SHOW</div><div class="acc-short">World's only Houdini museum · live magic · rare artifacts</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">The world's only museum dedicated entirely to Harry Houdini — featuring rare film footage of his actual escape performances, original artifacts, and live magic and sideshow performances included with admission.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">Only Houdini museum in the world — completely unique</div>
-            <div class="acc-bullet">Rare footage of actual Houdini escapes and performances</div>
-            <div class="acc-bullet">Live magic and sideshow performances included</div>
-            <div class="acc-bullet">Great for families — kids especially love the magic shows</div>
-          </div>
-          <div class="acc-actions">
-            <a class="acc-link" href="https://www.houdini.org/" target="_blank" rel="noopener">OFFICIAL WEBSITE →</a>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis arts">🎭</div><div class="acc-meta"><div class="acc-dist">~20 MIN</div><div class="acc-name">SCRANTON CULTURAL CENTER</div><div class="acc-short">Historic 1930 Masonic Temple · Broadway · concerts · galas</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">Housed in the stunning 1930 Masonic Temple, the Scranton Cultural Center is NEPA's premier performing arts venue — Broadway touring shows, nationally touring concerts, film screenings, and galas year-round.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">Stunning 1930 Masonic Temple — a landmark in its own right</div>
-            <div class="acc-bullet">Broadway touring shows and nationally touring musicians</div>
-            <div class="acc-bullet">Grand ballroom available for private events and galas</div>
-          </div>
-          <div class="acc-actions">
-            <a class="acc-link" href="https://www.scrantoncultural.org/" target="_blank" rel="noopener">EVENTS & TICKETS →</a>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis food">🍽</div><div class="acc-meta"><div class="acc-dist">~5 MIN</div><div class="acc-name">CLARKS SUMMIT DINING</div><div class="acc-short">State Street's beloved local restaurant scene — walkable</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">Clarks Summit's State Street hosts a vibrant dining scene — from classic American diners to Japanese sushi and Italian cafes. Everything is walkable or within 5 minutes of BlackStone Lodge.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">State Street Grill — American grill, cocktails, local favorite</div>
-            <div class="acc-bullet">Atami Sushi — highly-rated Japanese sushi and Asian fusion</div>
-            <div class="acc-bullet">Silver Spoon Diner — classic NEPA diner for breakfast and lunch</div>
-            <div class="acc-bullet">Colarusso's Cafe — Italian cafe, fresh espresso and pastries</div>
-            <div class="acc-bullet">Nickie's Fabulous Hoagies — legendary local hoagie institution</div>
-          </div>
-          <div class="acc-actions">
-            <a class="acc-link" href="https://www.tripadvisor.com/Restaurants-g52370-Clarks_Summit_Pennsylvania.html" target="_blank" rel="noopener">VIEW ALL RESTAURANTS →</a>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis food">🍺</div><div class="acc-meta"><div class="acc-dist">~20 MIN</div><div class="acc-name">DOWNTOWN SCRANTON</div><div class="acc-short">The Electric City · craft breweries · farm-to-table · The Office</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">Downtown Scranton — "The Electric City" — has a thriving cultural scene with craft breweries, farm-to-table restaurants, galleries, and boutique shops. Also world-famous as the setting for NBC's The Office.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">Craft brewery taprooms throughout the downtown core</div>
-            <div class="acc-bullet">Farm-to-table restaurants sourcing from NEPA farms</div>
-            <div class="acc-bullet">The Office filming locations — a must-see fan destination</div>
-            <div class="acc-bullet">Electric City trolley tours and historic architecture walks</div>
-          </div>
-          <div class="acc-actions">
-            <a class="acc-link" href="https://www.visitnepa.org/scranton/" target="_blank" rel="noopener">VISIT NEPA: SCRANTON →</a>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis event">🧊</div><div class="acc-meta"><div class="acc-dist">~5 MIN</div><div class="acc-name">CLARKS SUMMIT FESTIVAL OF ICE</div><div class="acc-short">Annual winter festival · 60+ ice sculptures · free · live music</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">Now in its 22nd year — 60+ hand-carved ice sculptures transform State Street into a winter wonderland with live carving demonstrations, a kickoff parade, live music, local food vendors, and family activities. Completely free.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">60+ hand-carved ice sculptures displayed along State Street</div>
-            <div class="acc-bullet">Live ice-carving demonstrations all weekend long</div>
-            <div class="acc-bullet">Friday kickoff parade with performances and a high school band</div>
-            <div class="acc-bullet">Completely free — no tickets required · held late January/early February</div>
-          </div>
-          <div class="acc-actions">
-            <a class="acc-link" href="https://www.visitnepa.org/events/major-events-and-festivals/clarks-summit-festival-of-ice/" target="_blank" rel="noopener">EVENT DETAILS →</a>
-          </div>
-        </div></div></div>
-      </div>
-
-      <div class="acc-item reveal">
-        <button class="acc-trigger" onclick="toggle(this)">
-          <div class="acc-left"><div class="acc-vis lake">🏕</div><div class="acc-meta"><div class="acc-dist">~1 HR</div><div class="acc-name">DELAWARE WATER GAP NRA</div><div class="acc-short">70,000 acres · waterfalls · Appalachian Trail · fly fishing</div></div></div>
-          <div class="acc-arrow">+</div>
-        </button>
-        <div class="acc-body"><div class="acc-inner"><div class="acc-inner-pad">
-          <p class="acc-desc">The Delaware Water Gap National Recreation Area spans 70,000 acres along the PA/NJ border — world-class fly fishing, stunning waterfalls, swimming holes, 25+ miles of hiking trails, and sections of the Appalachian Trail. Free entry.</p>
-          <div class="acc-bullets">
-            <div class="acc-bullet">70,000 acres of federally protected wilderness</div>
-            <div class="acc-bullet">World-renowned fly fishing on the Delaware River</div>
-            <div class="acc-bullet">Dingmans Falls and Silverthread Falls — spectacular destinations</div>
-            <div class="acc-bullet">Swimming beaches, canoe launches, picnic areas</div>
-            <div class="acc-bullet">25+ miles of trails including the Appalachian Trail · free entry</div>
-          </div>
-          <div class="acc-actions">
-            <a class="acc-link" href="https://www.nps.gov/dewa/" target="_blank" rel="noopener">NPS OFFICIAL PAGE →</a>
-          </div>
-        </div></div></div>
-      </div>
-
-    </div><!-- /acc-group -->
-
-    <div style="margin-top:70px;">
-      <p class="s-label reveal">YEAR-ROUND ADVENTURES</p>
-      <h2 class="s-title reveal">EVERY SEASON IS<br><span>THE RIGHT SEASON</span></h2>
-      <div class="seasons">
-        <div class="season-card reveal reveal-d1"><span class="season-icon">❄️</span><div class="season-name">WINTER</div><div class="season-items">Ski Montage & Elk Mountain<br>Festival of Ice · Clarks Summit<br>Jacuzzi under the stars<br>Cozy fireside evenings</div></div>
-        <div class="season-card reveal reveal-d2"><span class="season-icon">🌸</span><div class="season-name">SPRING</div><div class="season-items">Ricketts Glen waterfalls<br>Heritage Explorer Trail<br>Pond kayaking & fishing<br>Fresh NEPA mountain air</div></div>
-        <div class="season-card reveal reveal-d3"><span class="season-icon">☀️</span><div class="season-name">SUMMER</div><div class="season-items">Pool & waterpark days<br>Lake Wallenpaupack<br>Delaware Water Gap hikes<br>Outdoor events for 50+</div></div>
-        <div class="season-card reveal reveal-d4"><span class="season-icon">🍂</span><div class="season-name">FALL</div><div class="season-items">Spectacular NEPA foliage<br>Hiking & trail runs<br>Abingtons Fall Festival<br>Harvest dining & markets</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ CTA ════ -->
-<div class="cta-wrap">
-  <div class="cta-card reveal">
-    <p class="s-label" style="text-align:center;margin-bottom:14px;">READY TO ESCAPE?</p>
-    <h2 class="s-title" style="text-align:center;font-size:clamp(1.7rem,4vw,2.8rem);">YOUR PRIVATE NEPA RETREAT<br><span>IS WAITING</span></h2>
-    <p class="cta-body">Perfectly positioned between Montage Mountain and Elk Mountain — five secluded acres completely yours. Book directly on Airbnb in minutes.</p>
-    <div class="cta-chips">
-      <div class="cta-chip">⭐ 5.0 RATING</div>
-      <div class="cta-chip">👥 UP TO 8 GUESTS</div>
-      <div class="cta-chip">🛏 3 BR / 2 BA</div>
-      <div class="cta-chip">🏊 POOL & POND</div>
-      <div class="cta-chip">📍 CLARKS SUMMIT, PA</div>
-    </div>
-    <a class="btn-primary" href="https://www.airbnb.com/rooms/1502122010464597511" target="_blank" rel="noopener" style="font-size:0.72rem;padding:16px 44px;">BOOK BLACKSTONE LODGE ON AIRBNB →</a>
-  </div>
-</div>
-
-<!-- ════ FOOTER ════ -->
-<footer>
-  <div class="footer-brand">BLACK<span>STONE</span> LODGE</div>
-  <div class="footer-info">CLARKS SUMMIT, PENNSYLVANIA · BETWEEN MONTAGE MOUNTAIN & ELK MOUNTAIN<br>POOL · KAYAKING POND · CHEF'S KITCHEN · 5G WIFI · EV CHARGING · 5 PRIVATE ACRES</div>
-  <a class="footer-cta" href="https://www.airbnb.com/rooms/1502122010464597511" target="_blank" rel="noopener">VIEW ON AIRBNB ↗</a>
-</footer>
-
-</div><!-- /page -->
-
-<script>
-// ── Lazy-load all images via wsrv.nl proxy ──
-function loadImages() {
-  document.querySelectorAll('img[data-src]').forEach(img => {
-    const src = img.dataset.src;
-    const tempImg = new Image();
-    tempImg.onload = () => {
-      img.src = src;
-      img.classList.add('loaded');
-      // Hide placeholder if present
-      const ph = img.previousElementSibling;
-      if (ph && (ph.classList.contains('g-placeholder') || ph.classList.contains('room-ph'))) {
-        ph.style.display = 'none';
-      }
-    };
-    tempImg.onerror = () => {
-      img.classList.add('error-hide');
-    };
-    tempImg.src = src;
-  });
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#E88AA3" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#141B3E" media="(prefers-color-scheme: dark)" />
+<meta name="apple-mobile-web-app-title" content="Blackstone" />
+<title>Blackstone Lodge — Private 5-Acre Retreat · Clarks Summit, PA</title>
+
+<!-- Favicon & App Icons -->
+<link rel="icon" href="/favicon.ico" sizes="48x48"/>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180x180.png"/>
+<link rel="apple-touch-icon" sizes="167x167" href="/icons/icon-167x167.png"/>
+<link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png"/>
+<link rel="apple-touch-icon" sizes="120x120" href="/icons/icon-120x120.png"/>
+<link rel="manifest" href="/manifest.json"/>
+
+<!-- Open Graph — Facebook, iMessage, WhatsApp, LinkedIn, etc. -->
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://blackstonelodge.org/"/>
+<meta property="og:title" content="Blackstone Lodge — Private 5-Acre NEPA Retreat"/>
+<meta property="og:description" content="Five secluded acres between Montage and Elk Mountain. Pool, kayaking pond, chef's kitchen, 5G WiFi, EV charging. Sleeps 8. Book on Airbnb."/>
+<meta property="og:image" content="https://blackstonelodge.org/og-card.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Blackstone Lodge — two snow-capped mountains at dusk with a glowing lodge nestled between them"/>
+<meta property="og:site_name" content="Blackstone Lodge"/>
+<meta property="og:locale" content="en_US"/>
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Blackstone Lodge — Private 5-Acre NEPA Retreat"/>
+<meta name="twitter:description" content="Five secluded acres between Montage &amp; Elk Mountain. Pool, pond, chef's kitchen, EV charging. Book on Airbnb."/>
+<meta name="twitter:image" content="https://blackstonelodge.org/og-card.png"/>
+<meta name="twitter:image:alt" content="Blackstone Lodge at dusk between two mountain peaks"/>
+
+<!-- SEO -->
+<meta name="description" content="Blackstone Lodge — a private 5-acre vacation retreat in Clarks Summit, PA. Pool, hot-tub jacuzzi, kayaking pond, chef's kitchen, 5G WiFi, EV charging. Between Montage Mountain and Elk Mountain. Sleeps 8. Book on Airbnb."/>
+<meta name="keywords" content="Blackstone Lodge, Clarks Summit, NEPA, vacation rental, Airbnb, Montage Mountain, Elk Mountain, private retreat, pool, kayaking, ski lodge"/>
+<link rel="canonical" href="https://blackstonelodge.org/"/>
+
+
+<style>
+/* ============================================================
+   iOS DESIGN TOKENS
+   Modeled on Apple Human Interface Guidelines (iOS 17+)
+   ============================================================ */
+:root {
+  /* Typography */
+  --font-rounded: -apple-system-ui-rounded, "SF Pro Rounded", ui-rounded,
+                  -apple-system, BlinkMacSystemFont, "SF Pro Display",
+                  system-ui, sans-serif;
+  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+                 "SF Pro Display", system-ui, sans-serif;
+
+  /* iOS Semantic Colors — Light */
+  --ios-blue: #007AFF;
+  --ios-green: #34C759;
+  --ios-orange: #FF9500;
+  --ios-red: #FF3B30;
+  --ios-indigo: #5856D6;
+  --ios-pink: #FF2D55;
+  --ios-teal: #30B0C7;
+  --ios-yellow: #FFCC00;
+  --ios-purple: #AF52DE;
+  --ios-brown: #A2845E;
+
+  --bg-grouped: #F2F2F7;       /* grouped background */
+  --bg-base: #FFFFFF;          /* app background */
+  --bg-secondary: #F9F9FB;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+
+  --label: #000000;
+  --label-secondary: rgba(60, 60, 67, 0.60);
+  --label-tertiary: rgba(60, 60, 67, 0.30);
+  --label-quaternary: rgba(60, 60, 67, 0.18);
+
+  --separator: rgba(60, 60, 67, 0.29);
+  --separator-opaque: #C6C6C8;
+
+  --fill-primary: rgba(120, 120, 128, 0.20);
+  --fill-secondary: rgba(120, 120, 128, 0.16);
+  --fill-tertiary: rgba(118, 118, 128, 0.12);
+
+  --nav-blur: rgba(242, 242, 247, 0.72);
+  --tab-blur: rgba(242, 242, 247, 0.78);
+  --sheet-backdrop: rgba(0, 0, 0, 0.40);
+
+  --radius-small: 10px;
+  --radius-medium: 14px;
+  --radius-large: 18px;
+  --radius-xl: 22px;
+  --radius-button: 14px;
+
+  --shadow-card: 0 0.5px 0 rgba(0,0,0,0.04), 0 2px 14px rgba(0,0,0,0.04);
+  --shadow-nav: 0 0.33px 0 rgba(0,0,0,0.18);
+  --shadow-float: 0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
-loadImages();
 
-// ── Scroll reveal ──
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ios-blue: #0A84FF;
+    --ios-green: #30D158;
+    --ios-orange: #FF9F0A;
+    --ios-red: #FF453A;
+    --ios-indigo: #5E5CE6;
+    --ios-pink: #FF375F;
+    --ios-teal: #40CBE0;
+    --ios-yellow: #FFD60A;
+    --ios-purple: #BF5AF2;
 
-// ── Accordion ──
-function toggle(btn) {
-  const item = btn.closest('.acc-item');
-  const body = item.querySelector('.acc-body');
-  const inner = item.querySelector('.acc-inner');
-  const isOpen = item.classList.contains('open');
+    --bg-grouped: #000000;
+    --bg-base: #000000;
+    --bg-secondary: #1C1C1E;
+    --bg-card: #1C1C1E;
+    --bg-elevated: #2C2C2E;
 
-  // Close others in the same group
-  item.closest('.acc-group').querySelectorAll('.acc-item.open').forEach(openItem => {
-    if (openItem !== item) {
-      const ob = openItem.querySelector('.acc-body');
-      ob.style.height = ob.scrollHeight + 'px';
-      requestAnimationFrame(() => { ob.style.height = '0'; });
-      openItem.classList.remove('open');
-    }
-  });
+    --label: #FFFFFF;
+    --label-secondary: rgba(235, 235, 245, 0.60);
+    --label-tertiary: rgba(235, 235, 245, 0.30);
+    --label-quaternary: rgba(235, 235, 245, 0.16);
 
-  if (isOpen) {
-    body.style.height = body.scrollHeight + 'px';
-    requestAnimationFrame(() => { body.style.height = '0'; });
-    item.classList.remove('open');
-  } else {
-    item.classList.add('open');
-    body.style.height = inner.scrollHeight + 'px';
-    body.addEventListener('transitionend', () => {
-      if (item.classList.contains('open')) body.style.height = 'auto';
-    }, { once: true });
+    --separator: rgba(84, 84, 88, 0.65);
+    --separator-opaque: #38383A;
+
+    --fill-primary: rgba(120, 120, 128, 0.36);
+    --fill-secondary: rgba(120, 120, 128, 0.32);
+    --fill-tertiary: rgba(118, 118, 128, 0.24);
+
+    --nav-blur: rgba(28, 28, 30, 0.72);
+    --tab-blur: rgba(18, 18, 20, 0.78);
+    --sheet-backdrop: rgba(0, 0, 0, 0.60);
+
+    --shadow-card: 0 0.5px 0 rgba(255,255,255,0.04), 0 2px 14px rgba(0,0,0,0.45);
+    --shadow-float: 0 12px 48px rgba(0,0,0,0.65), 0 2px 8px rgba(0,0,0,0.35);
   }
 }
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: var(--font-system);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "ss02", "cv11";
+  letter-spacing: -0.01em;
+}
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+img { display: block; max-width: 100%; }
+input, select, textarea { font: inherit; }
+
+/* ============================================================
+   DEVICE FRAME (desktop only) — lets the "native" feel read
+   immediately on a laptop. Mobile gets full-screen.
+   ============================================================ */
+.stage {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(1200px 700px at 20% 10%, rgba(10,132,255,0.18), transparent 60%),
+    radial-gradient(1000px 600px at 80% 90%, rgba(88,86,214,0.18), transparent 60%),
+    linear-gradient(180deg, #0a0f1a 0%, #000 100%);
+}
+
+.device {
+  position: relative;
+  width: min(100vw, 420px);
+  height: min(100vh, 880px);
+  background: var(--bg-base);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+
+/* Phone chrome only on larger screens */
+@media (min-width: 540px) and (min-height: 720px) {
+  .device {
+    width: 402px;
+    height: 844px;
+    border-radius: 52px;
+    box-shadow:
+      0 0 0 2px #1a1a1d,
+      0 0 0 12px #0a0a0d,
+      0 50px 120px -20px rgba(0,0,0,0.7),
+      0 30px 60px -20px rgba(10,132,255,0.15);
+  }
+  .device::before {
+    /* Dynamic Island */
+    content: "";
+    position: absolute;
+    top: 11px; left: 50%;
+    transform: translateX(-50%);
+    width: 120px; height: 35px;
+    background: #000;
+    border-radius: 20px;
+    z-index: 1000;
+    pointer-events: none;
+  }
+}
+
+/* ============================================================
+   NAVIGATION BAR — large collapsing title (iOS 11+ pattern)
+   ============================================================ */
+.nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding-top: var(--safe-top);
+  background: var(--nav-blur);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  transition: box-shadow 0.2s ease, background 0.2s ease;
+}
+@media (min-width: 540px) and (min-height: 720px) {
+  .nav-bar { padding-top: 54px; }
+}
+.nav-bar.scrolled { box-shadow: 0 0.33px 0 var(--separator-opaque); }
+
+.nav-bar-inner {
+  height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 16px;
+  position: relative;
+}
+.nav-title-compact {
+  font-family: var(--font-rounded);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--label);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.nav-bar.scrolled .nav-title-compact { opacity: 1; transform: translateY(0); }
+
+/* ============================================================
+   SCROLL AREA
+   ============================================================ */
+.scroll-view {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  background: var(--bg-grouped);
+  scroll-behavior: smooth;
+}
+.scroll-view::-webkit-scrollbar { width: 0; height: 0; }
+
+.tab-panel { display: none; padding-bottom: 120px; }
+.tab-panel.active { display: block; }
+
+/* ============================================================
+   LARGE TITLE
+   ============================================================ */
+.large-title {
+  padding: 4px 20px 8px;
+  font-family: var(--font-rounded);
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--label);
+}
+.large-title.small-top { padding-top: 0; }
+.large-subtitle {
+  padding: 0 20px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--label-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ============================================================
+   SECTION HEADER (grouped table view style)
+   ============================================================ */
+.section-header {
+  padding: 20px 20px 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--label-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.section-footer {
+  padding: 7px 20px 0;
+  font-size: 13px;
+  color: var(--label-secondary);
+  line-height: 1.35;
+}
+
+/* ============================================================
+   GROUPED INSET LIST — iOS Settings-style rows
+   ============================================================ */
+.inset-group {
+  margin: 0 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px;
+  min-height: 44px;
+  position: relative;
+  color: var(--label);
+  transition: background-color 0.15s ease;
+}
+.row + .row::before {
+  content: "";
+  position: absolute; top: 0; left: 58px; right: 0;
+  height: 0.5px;
+  background: var(--separator);
+}
+button.row:active, a.row:active { background-color: var(--fill-tertiary); }
+
+.row-icon {
+  flex-shrink: 0;
+  width: 30px; height: 30px;
+  border-radius: 7px;
+  display: grid; place-items: center;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+.row-icon.lg {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  font-size: 20px;
+}
+.row-icon svg { width: 18px; height: 18px; stroke-width: 2.2; }
+.row-icon.lg svg { width: 24px; height: 24px; stroke-width: 2; }
+
+.row-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.row-title {
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--label);
+  line-height: 1.2;
+}
+.row-subtitle {
+  font-size: 14px;
+  color: var(--label-secondary);
+  line-height: 1.3;
+}
+.row-value {
+  font-size: 15px;
+  color: var(--label-secondary);
+  white-space: nowrap;
+}
+.row-chevron {
+  flex-shrink: 0;
+  color: var(--label-tertiary);
+  font-weight: 600;
+  font-size: 13px;
+}
+.row-chevron svg { width: 8px; height: 13px; display: block; }
+
+/* ============================================================
+   HERO CARD (top of Home)
+   ============================================================ */
+.hero-wrap { padding: 0 16px 4px; }
+.hero {
+  position: relative;
+  height: 440px;
+  border-radius: 22px;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,0.22), transparent 55%),
+    linear-gradient(180deg, #1c3a5b 0%, #0f1f33 55%, #070c16 100%);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.28), 0 2px 8px rgba(0,0,0,0.2);
+  isolation: isolate;
+}
+/* Stylized mountain scene (SVG overlay) */
+.hero-art {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,0.55) 100%);
+}
+.hero-content {
+  position: absolute; inset: 0;
+  padding: 20px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.hero-chip {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 10px 6px 8px;
+  background: rgba(255,255,255,0.16);
+  border: 0.5px solid rgba(255,255,255,0.24);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.hero-chip .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #34C759; box-shadow: 0 0 10px #34C759;
+}
+.hero-bottom {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.hero-title {
+  font-family: var(--font-rounded);
+  font-weight: 800;
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.35);
+}
+.hero-subtitle {
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.01em;
+}
+.hero-meta {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.hero-meta svg { width: 14px; height: 14px; }
+.hero-divider { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.6); }
+
+/* ============================================================
+   STAT STRIP
+   ============================================================ */
+.stat-strip {
+  margin: 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius-medium);
+  padding: 16px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+.stat {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  position: relative;
+}
+.stat + .stat::before {
+  content: "";
+  position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: 0.5px;
+  background: var(--separator);
+}
+.stat-value {
+  font-family: var(--font-rounded);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--label);
+  letter-spacing: -0.02em;
+}
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--label-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ============================================================
+   HORIZONTAL SCROLL CARDS
+   ============================================================ */
+.hscroll {
+  display: flex; gap: 12px;
+  padding: 6px 16px 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 16px;
+  -webkit-overflow-scrolling: touch;
+}
+.hscroll::-webkit-scrollbar { display: none; }
+.feat-card {
+  flex: 0 0 72%;
+  max-width: 280px;
+  scroll-snap-align: start;
+  border-radius: var(--radius-large);
+  aspect-ratio: 4/5;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease;
+}
+.feat-card:active { transform: scale(0.98); }
+.feat-card::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.65) 100%);
+  pointer-events: none;
+}
+.feat-icon {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 0.5px solid rgba(255,255,255,0.25);
+  border-radius: 12px;
+  z-index: 2;
+}
+.feat-icon svg { width: 20px; height: 20px; }
+.feat-art {
+  position: absolute; inset: 0;
+  opacity: 0.9;
+}
+.feat-body { position: relative; z-index: 2; }
+.feat-kicker {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  opacity: 0.85;
+}
+.feat-title {
+  font-family: var(--font-rounded);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-top: 4px;
+}
+
+/* Gradient variants for feature cards */
+.grad-pool  { background: linear-gradient(160deg, #4FB8E8 0%, #1D7FB8 60%, #0C4E78 100%); }
+.grad-pond  { background: linear-gradient(160deg, #6EC5A2 0%, #2C7F6B 60%, #143A32 100%); }
+.grad-chef  { background: linear-gradient(160deg, #D99B66 0%, #8C5A2E 60%, #3E2612 100%); }
+.grad-snow  { background: linear-gradient(160deg, #9ECBE8 0%, #4176A6 60%, #1A2E48 100%); }
+.grad-forest{ background: linear-gradient(160deg, #7EB28A 0%, #335E3F 60%, #15281C 100%); }
+.grad-sunset{ background: linear-gradient(160deg, #FFB27A 0%, #D45C64 60%, #3E1A2E 100%); }
+.grad-night { background: linear-gradient(160deg, #3D4F84 0%, #1B2450 60%, #0A0F28 100%); }
+.grad-dawn  { background: linear-gradient(160deg, #F2C5A0 0%, #B87A7C 60%, #4D2A3E 100%); }
+
+/* ============================================================
+   TILE GRID (Outdoors / Amenities)
+   ============================================================ */
+.tile-grid {
+  padding: 6px 16px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.tile {
+  background: var(--bg-card);
+  border-radius: var(--radius-medium);
+  padding: 14px;
+  display: flex; flex-direction: column; gap: 10px;
+  min-height: 110px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s ease;
+}
+.tile:active { transform: scale(0.97); }
+.tile-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  color: #fff;
+}
+.tile-icon svg { width: 20px; height: 20px; }
+.tile-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--label);
+  line-height: 1.2;
+}
+.tile-sub {
+  font-size: 13px;
+  color: var(--label-secondary);
+  line-height: 1.3;
+  margin-top: auto;
+}
+
+/* ============================================================
+   PRIMARY ACTION BUTTON
+   ============================================================ */
+.primary-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: calc(100% - 32px);
+  margin: 8px 16px 0;
+  padding: 16px;
+  background: var(--ios-blue);
+  color: #fff;
+  border-radius: var(--radius-button);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 2px 12px rgba(0, 122, 255, 0.28);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.primary-btn:active { opacity: 0.85; transform: scale(0.98); }
+.primary-btn svg { width: 16px; height: 16px; }
+
+.secondary-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: calc(100% - 32px);
+  margin: 8px 16px 0;
+  padding: 14px;
+  background: var(--fill-tertiary);
+  color: var(--ios-blue);
+  border-radius: var(--radius-button);
+  font-size: 17px;
+  font-weight: 600;
+}
+.secondary-btn:active { opacity: 0.6; }
+
+/* ============================================================
+   SEGMENTED CONTROL
+   ============================================================ */
+.segmented {
+  margin: 6px 16px 14px;
+  background: var(--fill-tertiary);
+  border-radius: 9px;
+  padding: 2px;
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 2px;
+  position: relative;
+}
+.seg-btn {
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--label);
+  border-radius: 7px;
+  text-align: center;
+  transition: background 0.2s ease, font-weight 0.2s ease;
+  position: relative;
+  z-index: 1;
+}
+.seg-btn.active {
+  background: var(--bg-card);
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.06), 0 0.5px 1px rgba(0,0,0,0.1);
+}
+
+/* ============================================================
+   TAB BAR (bottom)
+   ============================================================ */
+.tab-bar {
+  flex-shrink: 0;
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding-bottom: max(var(--safe-bottom), 8px);
+  background: var(--tab-blur);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border-top: 0.33px solid var(--separator);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  z-index: 100;
+}
+.tab-btn {
+  padding: 8px 4px 6px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  color: var(--label-secondary);
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.tab-btn:active { transform: scale(0.92); }
+.tab-btn svg { width: 26px; height: 26px; }
+.tab-btn.active { color: var(--ios-blue); }
+.tab-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Home indicator hint (desktop only) */
+@media (min-width: 540px) and (min-height: 720px) {
+  .tab-bar::after {
+    content: "";
+    position: absolute;
+    bottom: 8px; left: 50%;
+    transform: translateX(-50%);
+    width: 134px; height: 5px;
+    background: var(--label);
+    opacity: 0.85;
+    border-radius: 3px;
+  }
+  .tab-bar { padding-bottom: 22px; }
+}
+
+/* ============================================================
+   SHEET (modal, slide up)
+   ============================================================ */
+.sheet-backdrop {
+  position: absolute; inset: 0;
+  background: var(--sheet-backdrop);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 200;
+}
+.sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.sheet {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  max-height: 90%;
+  background: var(--bg-secondary);
+  border-radius: 14px 14px 0 0;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  z-index: 201;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 -10px 40px rgba(0,0,0,0.25);
+}
+@media (min-width: 540px) and (min-height: 720px) {
+  .sheet { border-radius: 14px 14px 40px 40px; }
+}
+.sheet.open { transform: translateY(0); }
+
+.sheet-grabber {
+  width: 36px; height: 5px;
+  background: var(--label-tertiary);
+  border-radius: 3px;
+  margin: 6px auto 0;
+  flex-shrink: 0;
+}
+.sheet-header {
+  padding: 8px 16px 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0;
+}
+.sheet-close {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--fill-primary);
+  color: var(--label-secondary);
+  display: grid; place-items: center;
+}
+.sheet-close svg { width: 14px; height: 14px; stroke-width: 3; }
+.sheet-title-placeholder { flex: 1; }
+
+.sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 40px;
+}
+.sheet-body::-webkit-scrollbar { display: none; }
+
+.sheet-hero {
+  margin: 0 16px 16px;
+  height: 180px;
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  display: flex; align-items: flex-end;
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+}
+.sheet-hero::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.6));
+}
+.sheet-hero-content {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.sheet-hero-kicker {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  opacity: 0.9;
+}
+.sheet-hero-title {
+  font-family: var(--font-rounded);
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.sheet-body p {
+  padding: 0 20px 14px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--label);
+}
+.sheet-body .inset-group { margin: 0 16px 16px; }
+.sheet-body .section-header { padding-top: 4px; }
+
+/* ============================================================
+   MISC
+   ============================================================ */
+.pill {
+  display: inline-flex; align-items: center;
+  padding: 2px 8px;
+  background: var(--fill-secondary);
+  color: var(--label-secondary);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.badge-distance {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px;
+  background: var(--fill-tertiary);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--label-secondary);
+  white-space: nowrap;
+}
+.stars {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-family: var(--font-rounded);
+  font-weight: 700;
+}
+.stars svg { width: 12px; height: 12px; color: #FFCC00; }
+
+.seasons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 6px 16px 14px;
+}
+.season-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-medium);
+  padding: 14px;
+  display: flex; flex-direction: column; gap: 8px;
+  box-shadow: var(--shadow-card);
+  text-align: left;
+  transition: transform 0.15s ease;
+}
+.season-card:active { transform: scale(0.96); }
+.season-emoji {
+  font-size: 22px;
+}
+.season-title {
+  font-family: var(--font-rounded);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--label);
+  letter-spacing: -0.01em;
+}
+.season-list {
+  font-size: 13px;
+  color: var(--label-secondary);
+  line-height: 1.45;
+}
+
+.review-card {
+  margin: 6px 16px 0;
+  background: var(--bg-card);
+  border-radius: var(--radius-medium);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex; flex-direction: column; gap: 10px;
+  transition: transform 0.15s ease;
+}
+.review-card:active { transform: scale(0.97); }
+.review-stars { display: flex; align-items: center; gap: 2px; color: #FFCC00; }
+.review-stars svg { width: 15px; height: 15px; }
+.review-text {
+  font-size: 15px; line-height: 1.45; color: var(--label);
+}
+.review-byline {
+  font-size: 13px; color: var(--label-secondary);
+}
+
+.quick-facts {
+  padding: 8px 16px 14px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.qf {
+  background: var(--bg-card);
+  border-radius: var(--radius-medium);
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+  display: flex; align-items: center; gap: 12px;
+}
+.qf-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  color: #fff;
+}
+.qf-icon svg { width: 18px; height: 18px; }
+.qf-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.qf-label { font-size: 12px; color: var(--label-secondary); font-weight: 500; }
+.qf-value {
+  font-family: var(--font-rounded);
+  font-weight: 700; font-size: 15px;
+  color: var(--label);
+  letter-spacing: -0.01em;
+}
+
+/* icon backgrounds */
+.bg-blue    { background: var(--ios-blue); }
+.bg-green   { background: var(--ios-green); }
+.bg-orange  { background: var(--ios-orange); }
+.bg-red     { background: var(--ios-red); }
+.bg-indigo  { background: var(--ios-indigo); }
+.bg-pink    { background: var(--ios-pink); }
+.bg-teal    { background: var(--ios-teal); }
+.bg-yellow  { background: var(--ios-yellow); color: #000; }
+.bg-purple  { background: var(--ios-purple); }
+.bg-brown   { background: var(--ios-brown); }
+.bg-graphite{ background: #8E8E93; }
+.bg-slate   { background: #5D6872; }
+
+/* ============================================================
+   PROPERTY PHOTOS — lazy fade-in; gradient behind acts as
+   colored placeholder while wsrv.nl proxies the Airbnb CDN
+   ============================================================ */
+.photo {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.photo.loaded { opacity: 1; }
+
+/* Row icon as photo thumbnail (bedrooms, rooms) */
+.row-icon.photo-thumb {
+  padding: 0;
+  background: var(--fill-tertiary);
+  overflow: hidden;
+  position: relative;
+}
+.row-icon.photo-thumb img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.row-icon.photo-thumb img.loaded { opacity: 1; }
+
+/* Tile photo header */
+.tile.has-photo { padding-top: 0; overflow: hidden; }
+.tile-photo {
+  margin: -14px -14px 10px;
+  height: 80px;
+  position: relative;
+  background: var(--fill-tertiary);
+  overflow: hidden;
+}
+.tile-photo img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.tile-photo img.loaded { opacity: 1; }
+
+/* Gallery horizontal strip */
+.gallery-strip {
+  display: flex; gap: 8px;
+  padding: 2px 16px 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 16px;
+  -webkit-overflow-scrolling: touch;
+}
+.gallery-strip::-webkit-scrollbar { display: none; }
+.gallery-tile {
+  flex: 0 0 64%;
+  max-width: 240px;
+  aspect-ratio: 4/3;
+  scroll-snap-align: start;
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  position: relative;
+  background: var(--fill-tertiary);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s ease;
+}
+.gallery-tile:active { transform: scale(0.97); }
+.gallery-tile img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.gallery-tile img.loaded { opacity: 1; }
+.gallery-tile .g-label {
+  position: absolute;
+  left: 10px; bottom: 10px;
+  padding: 4px 10px;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  z-index: 2;
+}
+
+/* Sheet hero with photo */
+.sheet-hero.has-photo { background: var(--fill-tertiary); }
+.sheet-hero.has-photo .photo { border-radius: inherit; }
+
+/* ============================================================
+   INSTALL / GET THE APP — PWA Add-to-Home-Screen guide
+   ============================================================ */
+.install-header {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 8px 20px 20px;
+  text-align: center;
+  gap: 12px;
+}
+.install-app-icon {
+  width: 80px; height: 80px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 6px 20px rgba(0,0,0,0.25),
+    0 1px 4px rgba(0,0,0,0.15);
+}
+.install-app-icon svg,
+.install-app-icon img { width: 100%; height: 100%; display: block; }
+.install-title {
+  font-family: var(--font-rounded);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--label);
+  letter-spacing: -0.02em;
+}
+.install-subtitle {
+  font-size: 15px;
+  color: var(--label-secondary);
+  line-height: 1.4;
+  max-width: 300px;
+}
+
+/* Step row */
+.step-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px;
+  min-height: 52px;
+  position: relative;
+  color: var(--label);
+}
+.step-row + .step-row::before {
+  content: "";
+  position: absolute; top: 0; left: 58px; right: 0;
+  height: 0.5px;
+  background: var(--separator);
+}
+.step-num {
+  flex-shrink: 0;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--ios-blue);
+  color: #fff;
+  display: grid; place-items: center;
+  font-family: var(--font-rounded);
+  font-weight: 700;
+  font-size: 15px;
+}
+.step-text {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--label);
+}
+.step-text strong { font-weight: 600; }
+.step-icon {
+  flex-shrink: 0;
+  color: var(--ios-blue);
+  display: flex; align-items: center;
+}
+.step-icon svg { width: 22px; height: 22px; }
+
+/* Installed state badge */
+.installed-badge {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px;
+  margin: 0 16px 16px;
+  background: rgba(52, 199, 89, 0.12);
+  border: 1px solid rgba(52, 199, 89, 0.25);
+  border-radius: var(--radius-medium);
+  color: var(--ios-green);
+  font-size: 15px;
+  font-weight: 600;
+}
+.installed-badge svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+.share-alt {
+  display: block;
+  width: calc(100% - 32px);
+  margin: 8px 16px 0;
+  padding: 14px;
+  background: var(--fill-tertiary);
+  color: var(--ios-blue);
+  border-radius: var(--radius-button);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  transition: opacity 0.15s ease;
+}
+.share-alt:active { opacity: 0.5; }
+
+.share-cancel {
+  display: block;
+  width: calc(100% - 32px);
+  margin: 8px 16px 16px;
+  padding: 16px;
+  background: var(--bg-card);
+  color: var(--ios-blue);
+  font-size: 17px;
+  font-weight: 600;
+  border-radius: var(--radius-medium);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  transition: opacity 0.15s ease;
+}
+.share-cancel:active { opacity: 0.5; }
+
+/* Toast */
+.toast {
+  position: absolute;
+  top: calc(var(--safe-top) + 52px);
+  left: 50%;
+  transform: translate(-50%, -8px);
+  padding: 10px 18px;
+  background: rgba(30, 30, 34, 0.92);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 999px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+  z-index: 300;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Enter animation for tab switching */
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.tab-panel.active > * {
+  animation: fadeSlide 0.35s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.tab-panel.active > *:nth-child(1)  { animation-delay: 0ms; }
+.tab-panel.active > *:nth-child(2)  { animation-delay: 30ms; }
+.tab-panel.active > *:nth-child(3)  { animation-delay: 60ms; }
+.tab-panel.active > *:nth-child(4)  { animation-delay: 90ms; }
+.tab-panel.active > *:nth-child(5)  { animation-delay: 120ms; }
+.tab-panel.active > *:nth-child(6)  { animation-delay: 150ms; }
+.tab-panel.active > *:nth-child(7)  { animation-delay: 180ms; }
+.tab-panel.active > *:nth-child(8+) { animation-delay: 200ms; }
+
+/* Hidden utility */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+
+<body>
+<div class="stage">
+  <div class="device" id="device">
+
+    <!-- ========== NAV BAR ========== -->
+    <div class="nav-bar" id="navBar">
+      <div class="nav-bar-inner">
+        <div class="nav-title-compact" id="navTitle">Blackstone Lodge</div>
+      </div>
+    </div>
+
+    <!-- ========== SCROLL + TABS ========== -->
+    <div class="scroll-view" id="scrollView">
+
+      <!-- ====== HOME ====== -->
+      <div class="tab-panel active" id="tab-home" data-title="Blackstone Lodge">
+
+        <div class="large-title">Blackstone Lodge</div>
+        <div class="large-subtitle">Clarks Summit · Pennsylvania</div>
+
+        <!-- Hero -->
+        <div class="hero-wrap">
+          <div class="hero">
+            <img class="photo" data-src="lodge" data-w="1000" alt="Blackstone Lodge exterior"/>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+              <div class="hero-chip"><span class="dot"></span> Available · Book direct</div>
+              <div class="hero-bottom">
+                <div class="hero-title">Your private<br/>NEPA basecamp.</div>
+                <div class="hero-subtitle">Five secluded acres between Montage and Elk Mountain — pool, pond, chef's kitchen, EV charging.</div>
+                <div class="hero-meta">
+                  <span class="stars">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77 5.82 21l1.18-6.88-5-4.87 6.91-1.01L12 2z"/></svg>
+                    5.0
+                  </span>
+                  <span class="hero-divider"></span>
+                  <span>Up to 8 guests</span>
+                  <span class="hero-divider"></span>
+                  <span>3 BR · 2 BA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stat-strip">
+          <div class="stat"><div class="stat-value">5</div><div class="stat-label">Acres</div></div>
+          <div class="stat"><div class="stat-value">8</div><div class="stat-label">Guests</div></div>
+          <div class="stat"><div class="stat-value">3</div><div class="stat-label">Bedrooms</div></div>
+          <div class="stat"><div class="stat-value">50</div><div class="stat-label">Events</div></div>
+        </div>
+
+        <!-- Featured horizontal scroll -->
+        <div class="section-header">Featured</div>
+        <div class="hscroll">
+
+          <button class="feat-card grad-pool" onclick="openSheet('pool')">
+            <div class="feat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M2 20c2.5-1.5 3.5-1.5 6 0s3.5 1.5 6 0 3.5-1.5 6 0 3.5 1.5 6 0"/>
+                <path d="M2 15c2.5-1.5 3.5-1.5 6 0s3.5 1.5 6 0 3.5-1.5 6 0 3.5 1.5 6 0"/>
+                <path d="M7 4v8"/><path d="M17 4v8"/><path d="M7 4h10"/>
+              </svg>
+            </div>
+            <img class="photo feat-art" data-src="pool" data-w="600" alt="Outdoor pool"/>
+            <div class="feat-body">
+              <div class="feat-kicker">Outdoor · Private</div>
+              <div class="feat-title">Pool &amp; Jacuzzi</div>
+            </div>
+          </button>
+
+          <button class="feat-card grad-pond" onclick="openSheet('pond')">
+            <div class="feat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M3 18s1.5-1 3-1 3 1 5 1 3-1 5-1 3 1 5 1"/>
+                <path d="M3 14s1.5-1 3-1 3 1 5 1 3-1 5-1 3 1 5 1"/>
+                <path d="M12 4c-2 0-4 2-4 5 0 2 2 4 4 4s4-2 4-4c0-3-2-5-4-5z"/>
+              </svg>
+            </div>
+            <img class="photo feat-art" data-src="pond" data-w="600" alt="Private pond and kayaks"/>
+            <div class="feat-body">
+              <div class="feat-kicker">Stocked · Kayaks</div>
+              <div class="feat-title">Kayak Pond &amp; Dock</div>
+            </div>
+          </button>
+
+          <button class="feat-card grad-chef" onclick="openSheet('chef')">
+            <div class="feat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M6 3v4M12 3v4M18 3v4"/>
+                <path d="M4 9h16l-1.5 10.5a2 2 0 01-2 1.5H7.5a2 2 0 01-2-1.5L4 9z"/>
+              </svg>
+            </div>
+            <img class="photo feat-art" data-src="kitchen" data-w="600" alt="Chef's kitchen"/>
+            <div class="feat-body">
+              <div class="feat-kicker">Fully equipped</div>
+              <div class="feat-title">Chef's Kitchen</div>
+            </div>
+          </button>
+
+          <button class="feat-card grad-night" onclick="openSheet('ev')">
+            <div class="feat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="currentColor"/>
+              </svg>
+            </div>
+            <svg class="feat-art" viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="300" height="375" fill="url(#nightgrad)"/>
+              <defs>
+                <linearGradient id="nightgrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#4A5B94"/>
+                  <stop offset="1" stop-color="#0A0F28"/>
+                </linearGradient>
+              </defs>
+              <g opacity="0.9">
+                <circle cx="150" cy="200" r="60" fill="none" stroke="#fff" stroke-width="0.5" opacity="0.35"/>
+                <circle cx="150" cy="200" r="40" fill="none" stroke="#fff" stroke-width="0.5" opacity="0.25"/>
+                <path d="M145 180 L155 200 L145 200 L155 220" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </svg>
+            <div class="feat-body">
+              <div class="feat-kicker">On-site · Level 2</div>
+              <div class="feat-title">EV Charging</div>
+            </div>
+          </button>
+
+          <button class="feat-card grad-snow" onclick="switchTab('explore')">
+            <div class="feat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12,3 22,20 2,20" fill="currentColor"/>
+              </svg>
+            </div>
+            <svg class="feat-art" viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="300" height="375" fill="url(#snowgrad)"/>
+              <defs>
+                <linearGradient id="snowgrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#CAE2F2"/>
+                  <stop offset="1" stop-color="#1E3552"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,280 L80,180 L150,240 L230,150 L300,220 L300,375 L0,375 Z" fill="#1A2E48"/>
+              <path d="M80,180 L95,200 L110,188 L150,240 L130,228 L115,236 L100,224 Z" fill="#ffffff" opacity="0.7"/>
+              <path d="M230,150 L247,172 L262,158 L300,220 L285,210 L268,220 L252,208 Z" fill="#ffffff" opacity="0.7"/>
+            </svg>
+            <div class="feat-body">
+              <div class="feat-kicker">10 &amp; 30 min away</div>
+              <div class="feat-title">Two Ski Mountains</div>
+            </div>
+          </button>
+
+        </div>
+
+        <!-- Photo gallery strip -->
+        <div class="section-header">Photos</div>
+        <div class="gallery-strip" id="galleryStrip">
+          <button class="gallery-tile" onclick="openGallery(0)">
+            <img class="photo" data-src="lodge" data-w="600" alt="The Lodge"/>
+            <span class="g-label">The Lodge</span>
+          </button>
+          <button class="gallery-tile" onclick="openGallery(1)">
+            <img class="photo" data-src="pool" data-w="600" alt="Pool"/>
+            <span class="g-label">Pool</span>
+          </button>
+          <button class="gallery-tile" onclick="openGallery(2)">
+            <img class="photo" data-src="pond" data-w="600" alt="Pond &amp; kayaks"/>
+            <span class="g-label">Pond &amp; Kayaks</span>
+          </button>
+          <button class="gallery-tile" onclick="openGallery(3)">
+            <img class="photo" data-src="kitchen" data-w="600" alt="Kitchen"/>
+            <span class="g-label">Chef's Kitchen</span>
+          </button>
+          <button class="gallery-tile" onclick="openGallery(4)">
+            <img class="photo" data-src="living" data-w="600" alt="Living room"/>
+            <span class="g-label">Living Room</span>
+          </button>
+          <button class="gallery-tile" onclick="openGallery(5)">
+            <img class="photo" data-src="master" data-w="600" alt="Master suite"/>
+            <span class="g-label">Master Suite</span>
+          </button>
+          <button class="gallery-tile" onclick="openGallery(6)">
+            <img class="photo" data-src="bed2" data-w="600" alt="Bedroom two"/>
+            <span class="g-label">Bedroom Two</span>
+          </button>
+          <button class="gallery-tile" onclick="openGallery(7)">
+            <img class="photo" data-src="bed3" data-w="600" alt="Bedroom three"/>
+            <span class="g-label">Bedroom Three</span>
+          </button>
+        </div>
+        <div class="section-header">The Property</div>
+        <div class="inset-group">
+          <button class="row" onclick="openSheet('lodge')">
+            <div class="row-icon lg bg-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21V9l9-7 9 7v12"/><path d="M9 21v-6h6v6"/>
+              </svg>
+            </div>
+            <div class="row-content">
+              <div class="row-title">Five private acres</div>
+              <div class="row-subtitle">Zero visible neighbors — deer, pines, and open sky</div>
+            </div>
+            <div class="row-chevron"><svg viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,6.5 1,12"/></svg></div>
+          </button>
+          <button class="row" onclick="switchTab('explore')">
+            <div class="row-icon lg bg-indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"/>
+              </svg>
+            </div>
+            <div class="row-content">
+              <div class="row-title">Year-round retreat</div>
+              <div class="row-subtitle">Ski in winter, pool in summer, foliage in fall</div>
+            </div>
+            <div class="row-chevron"><svg viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,6.5 1,12"/></svg></div>
+          </button>
+          <button class="row" onclick="openSheet('events')">
+            <div class="row-icon lg bg-orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <div class="row-content">
+              <div class="row-title">Host events up to 50</div>
+              <div class="row-subtitle">Tables &amp; chairs on request · reunions, weddings, retreats</div>
+            </div>
+            <div class="row-chevron"><svg viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,6.5 1,12"/></svg></div>
+          </button>
+        </div>
+
+        <div class="section-header">From Guests</div>
+        <a class="review-card" href="https://www.airbnb.com/rooms/1502122010464597511" target="_blank" rel="noopener" style="text-decoration:none;">
+          <div class="review-stars">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77 5.82 21l1.18-6.88-5-4.87 6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77 5.82 21l1.18-6.88-5-4.87 6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77 5.82 21l1.18-6.88-5-4.87 6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77 5.82 21l1.18-6.88-5-4.87 6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77 5.82 21l1.18-6.88-5-4.87 6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="review-text">A rare combination — completely private, beautifully appointed, and perfectly located for ski weekends and summer getaways alike.</div>
+          <div class="review-byline">⭐ 5.0 average · Superhost · verified Airbnb stays</div>
+          <div style="font-size:14px;color:var(--ios-blue);font-weight:600;margin-top:2px;">View on Airbnb →</div>
+        </a>
+
+        <!-- Primary CTA -->
+        <a class="primary-btn" href="https://www.airbnb.com/rooms/1502122010464597511" target="_blank" rel="noopener">
+          Book on Airbnb
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button class="secondary-btn" onclick="switchTab('explore')">Explore NEPA nearby</button>
+
+      </div>
+
+      <!-- ====== STAY ====== -->
+      <div class="tab-panel" id="tab-stay" data-title="The Property">
+
+        <div class="large-title">The Property</div>
+        <div class="large-subtitle">Three bedrooms · two baths · total privacy</div>
+
+        <!-- Quick facts -->
+        <div class="quick-facts">
+          <div class="qf">
+            <div class="qf-icon bg-indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V7a2 2 0 012-2h14a2 2 0 012 2v2"/><path d="M3 13a2 2 0 002 2v4"/><path d="M21 13a2 2 0 01-2 2v4"/><path d="M3 13h18v-2H3z" fill="currentColor"/></svg>
+            </div>
+            <div class="qf-text">
+              <div class="qf-label">Sleeps</div>
+              <div class="qf-value">Up to 8 guests</div>
+            </div>
+          </div>
+          <div class="qf">
+            <div class="qf-icon bg-teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V6a2 2 0 012-2h4"/><path d="M4 14v4a2 2 0 002 2h4"/><path d="M20 10V6a2 2 0 00-2-2h-4"/><path d="M20 14v4a2 2 0 01-2 2h-4"/></svg>
+            </div>
+            <div class="qf-text">
+              <div class="qf-label">Layout</div>
+              <div class="qf-value">3 BR · 2 BA · Loft</div>
+            </div>
+          </div>
+          <div class="qf">
+            <div class="qf-icon bg-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
+            </div>
+            <div class="qf-text">
+              <div class="qf-label">Grounds</div>
+              <div class="qf-value">5 private acres</div>
+            </div>
+          </div>
+          <div class="qf">
+            <div class="qf-icon bg-orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>
+            </div>
+            <div class="qf-text">
+              <div class="qf-label">Ideal for</div>
+              <div class="qf-value">Families &amp; events</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bedrooms -->
+        <div class="section-header">Sleep</div>
+        <div class="inset-group">
+          <button class="row" onclick="openSheet('master')">
+            <div class="row-icon lg photo-thumb">
+              <img data-src="master" data-w="160" alt="Master suite"/>
+            </div>
+            <div class="row-content">
+              <div class="row-title">Master Suite</div>
+              <div class="row-subtitle">1 King bed · ensuite bath</div>
+            </div>
+            <div class="row-chevron">
+              <svg viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,6.5 1,12"/></svg>
+            </div>
+          </button>
+          <button class="row" onclick="openSheet('bed2')">
+            <div class="row-icon lg photo-thumb">
+              <img data-src="bed2" data-w="160" alt="Bedroom two"/>
+            </div>
+            <div class="row-content">
+              <div class="row-title">Bedroom Two</div>
+              <div class="row-subtitle">1 Queen bed</div>
+            </div>
+            <div class="row-chevron"><svg viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,6.5 1,12"/></svg></div>
+          </button>
+          <button class="row" onclick="openSheet('bed3')">
+            <div class="row-icon lg photo-thumb">
+              <img data-src="bed3" data-w="160" alt="Bedroom three"/>
+            </div>
+            <div class="row-content">
+              <div class="row-title">Bedroom Three</div>
+              <div class="row-subtitle">1 Queen bed</div>
+            </div>
+            <div class="row-chevron"><svg viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,6.5 1,12"/></svg></div>
+          </button>
+          <div class="row">
+            <div class="row-icon lg bg-brown">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-7 9 7v12"/><path d="M9 21v-6h6v6"/></svg>
+            </div>
+            <div class="row-content">
+              <div class="row-title">Private loft</div>
+              <div class="row-subtitle">Above the garage · bonus space</div>
+            </div>
+          </div>
+        </div>
+        <div class="section-footer">Thoughtfully furnished across every room — natural light and peaceful views throughout.</div>
+
+        <!-- Living spaces -->
+        <div class="section-header">Living</div>
+        <div class="tile-grid">
+          <button class="tile" onclick="openSheet('chef')">
+            <div class="tile-icon bg-orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v4M12 3v4M18 3v4"/><path d="M4 9h16l-1.5 10.5a2 2 0 01-2 1.5H7.5a2 2 0 01-2-1.5L4 9z"/></svg>
+            </div>
+            <div class="tile-label">Chef's Kitchen</div>
+            <div class="tile-sub">Full appliance suite · open-plan dining</div>
+          </button>
+          <button class="tile" onclick="openSheet('living')">
+            <div class="tile-icon bg-indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a3 3 0 013-3h12a3 3 0 013 3v6"/><path d="M3 18h18"/><path d="M5 9V7a2 2 0 012-2h10a2 2 0 012 2v2"/></svg>
+            </div>
+            <div class="tile-label">Living Room</div>
+            <div class="tile-sub">Open plan · smart TV · natural light</div>
+          </button>
+          <button class="tile" onclick="openSheet('wifi')">
+            <div class="tile-icon bg-teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M5 12a7 7 0 017-7"/><path d="M19 12a7 7 0 01-7 7"/><circle cx="5" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+            </div>
+            <div class="tile-label">5G WiFi</div>
+            <div class="tile-sub">Indoor &amp; outdoor coverage</div>
+          </button>
+          <button class="tile" onclick="openSheet('workspace')">
+            <div class="tile-icon bg-graphite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg>
+            </div>
+            <div class="tile-label">Workspace</div>
+            <div class="tile-sub">Dedicated desk &amp; power</div>
+          </button>
+        </div>
+
+        <!-- Outdoors tiles -->
+        <div class="section-header">Outdoors</div>
+        <div class="tile-grid">
+          <button class="tile" onclick="openSheet('pool')">
+            <div class="tile-icon bg-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 20c2.5-1.5 3.5-1.5 6 0s3.5 1.5 6 0 3.5-1.5 6 0 3.5 1.5 6 0"/><path d="M2 15c2.5-1.5 3.5-1.5 6 0s3.5 1.5 6 0 3.5-1.5 6 0 3.5 1.5 6 0"/><path d="M7 4v8M17 4v8"/></svg>
+            </div>
+            <div class="tile-label">Pool &amp; Jacuzzi</div>
+            <div class="tile-sub">Private · event-ready</div>
+          </button>
+          <button class="tile" onclick="openSheet('pond')">
+            <div class="tile-icon bg-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18s1.5-1 3-1 3 1 5 1 3-1 5-1 3 1 5 1"/><path d="M12 4c-2 0-4 2-4 5 0 2 2 4 4 4s4-2 4-4c0-3-2-5-4-5z"/></svg>
+            </div>
+            <div class="tile-label">Kayak Pond</div>
+            <div class="tile-sub">Stocked · dock · kayaks</div>
+          </button>
+          <button class="tile" onclick="openSheet('ev')">
+            <div class="tile-icon bg-yellow">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+            </div>
+            <div class="tile-label">EV Charging</div>
+            <div class="tile-sub">Level 2 · free for guests</div>
+          </button>
+          <button class="tile" onclick="openSheet('events')">
+            <div class="tile-icon bg-pink">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>
+            </div>
+            <div class="tile-label">Event Space</div>
+            <div class="tile-sub">Tables &amp; chairs for 50</div>
+          </button>
+        </div>
+
+        <!-- All amenities -->
+        <div class="section-header">All Amenities</div>
+        <div class="inset-group" id="amenityList">
+          <!-- Rendered via JS to stay DRY -->
+        </div>
+        <div class="section-footer">Everything a private retreat should include — and a few things most don't.</div>
+
+        <a class="primary-btn" href="https://www.airbnb.com/rooms/1502122010464597511" target="_blank" rel="noopener">
+          Check Availability
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+
+      </div>
+
+      <!-- ====== EXPLORE ====== -->
+      <div class="tab-panel" id="tab-explore" data-title="Explore NEPA">
+
+        <div class="large-title">Explore NEPA</div>
+        <div class="large-subtitle">Clarks Summit · Northeastern Pennsylvania</div>
+
+        <!-- Segmented control -->
+        <div class="segmented" id="exploreSeg">
+          <button class="seg-btn active" data-filter="all">All</button>
+          <button class="seg-btn" data-filter="mountain">Mountains</button>
+          <button class="seg-btn" data-filter="nature">Nature</button>
+          <button class="seg-btn" data-filter="culture">Culture</button>
+        </div>
+
+        <div id="exploreList">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Seasons -->
+        <div class="section-header">Every Season</div>
+        <div class="seasons">
+          <button class="season-card" onclick="goExploreFilter('mountain')">
+            <div class="season-emoji">❄️</div>
+            <div class="season-title">Winter</div>
+            <div class="season-list">Ski Montage &amp; Elk · Festival of Ice · Jacuzzi under the stars</div>
+          </button>
+          <button class="season-card" onclick="goExploreFilter('nature')">
+            <div class="season-emoji">🌸</div>
+            <div class="season-title">Spring</div>
+            <div class="season-list">Waterfall hikes · pond kayaking · fresh mountain air</div>
+          </button>
+          <button class="season-card" onclick="goExploreFilter('nature')">
+            <div class="season-emoji">☀️</div>
+            <div class="season-title">Summer</div>
+            <div class="season-list">Pool &amp; waterpark · lake days · outdoor events</div>
+          </button>
+          <button class="season-card" onclick="goExploreFilter('culture')">
+            <div class="season-emoji">🍂</div>
+            <div class="season-title">Fall</div>
+            <div class="season-list">Peak foliage · trail runs · harvest dining</div>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- ====== BOOK ====== -->
+      <div class="tab-panel" id="tab-book" data-title="Book Your Stay">
+
+        <div class="large-title">Book Your Stay</div>
+        <div class="large-subtitle">Direct on Airbnb · verified &amp; protected</div>
+
+        <!-- Summary hero -->
+        <div class="hero-wrap">
+          <div class="hero" style="height: 320px;">
+            <img class="photo" data-src="lodge" data-w="800" alt="Blackstone Lodge"/>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+              <div class="hero-chip"><span class="dot"></span> 5.0 · Superhost</div>
+              <div class="hero-bottom">
+                <div class="hero-title">Arrive as guests.<br/>Leave as family.</div>
+                <div class="hero-subtitle">The only things scheduled are sunrise and sunset.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Snapshot -->
+        <div class="section-header">At a Glance</div>
+        <div class="inset-group">
+          <div class="row">
+            <div class="row-icon bg-yellow">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77 5.82 21l1.18-6.88-5-4.87 6.91-1.01L12 2z"/></svg>
+            </div>
+            <div class="row-content"><div class="row-title">Rating</div></div>
+            <div class="row-value">5.0 · Superhost</div>
+          </div>
+          <div class="row">
+            <div class="row-icon bg-indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3.13a4 4 0 010 7.75"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 014-4h6a4 4 0 014 4v2"/></svg>
+            </div>
+            <div class="row-content"><div class="row-title">Capacity</div></div>
+            <div class="row-value">Up to 8 guests</div>
+          </div>
+          <div class="row">
+            <div class="row-icon bg-teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10V6a1 1 0 011-1h16a1 1 0 011 1v4"/><path d="M3 18h18"/><path d="M3 14h18v4H3z"/></svg>
+            </div>
+            <div class="row-content"><div class="row-title">Layout</div></div>
+            <div class="row-value">3 BR · 2 BA</div>
+          </div>
+          <div class="row">
+            <div class="row-icon bg-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 00-8-8z"/></svg>
+            </div>
+            <div class="row-content"><div class="row-title">Location</div></div>
+            <div class="row-value">Clarks Summit, PA</div>
+          </div>
+          <div class="row">
+            <div class="row-icon bg-orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div class="row-content"><div class="row-title">Event capacity</div></div>
+            <div class="row-value">Up to 50</div>
+          </div>
+        </div>
+
+        <!-- Included -->
+        <div class="section-header">What's Included</div>
+        <div class="inset-group">
+          <div class="row">
+            <div class="row-icon bg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg></div>
+            <div class="row-content"><div class="row-title">Private pool &amp; hot-tub jacuzzi</div></div>
+          </div>
+          <div class="row">
+            <div class="row-icon bg-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg></div>
+            <div class="row-content"><div class="row-title">Stocked pond, dock &amp; kayaks</div></div>
+          </div>
+          <div class="row">
+            <div class="row-icon bg-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg></div>
+            <div class="row-content"><div class="row-title">Fully equipped chef's kitchen</div></div>
+          </div>
+          <div class="row">
+            <div class="row-icon bg-indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg></div>
+            <div class="row-content"><div class="row-title">5G WiFi · entire property</div></div>
+          </div>
+          <div class="row">
+            <div class="row-icon bg-yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg></div>
+            <div class="row-content"><div class="row-title">Level 2 EV charger on-site</div></div>
+          </div>
+          <div class="row">
+            <div class="row-icon bg-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg></div>
+            <div class="row-content"><div class="row-title">Private loft above garage</div></div>
+          </div>
+          <div class="row">
+            <div class="row-icon bg-graphite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg></div>
+            <div class="row-content"><div class="row-title">Free parking · tables &amp; chairs for 50</div></div>
+          </div>
+        </div>
+
+        <!-- Host -->
+        <div class="section-header">Your Host</div>
+        <div class="inset-group">
+          <div class="row">
+            <div class="row-icon lg bg-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21v-2a7 7 0 00-7-7h-2a7 7 0 00-7 7v2"/></svg>
+            </div>
+            <div class="row-content">
+              <div class="row-title">Superhost · Noel</div>
+              <div class="row-subtitle">U.S. veteran · NEPA-area native · responds within the hour</div>
+            </div>
+          </div>
+          <a class="row" href="https://www.airbnb.com/rooms/1502122010464597511" target="_blank" rel="noopener">
+            <div class="row-icon bg-graphite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            </div>
+            <div class="row-content"><div class="row-title">Message host via Airbnb</div></div>
+            <div class="row-chevron"><svg viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,6.5 1,12"/></svg></div>
+          </a>
+        </div>
+
+        <a class="primary-btn" href="https://www.airbnb.com/rooms/1502122010464597511" target="_blank" rel="noopener">
+          Book on Airbnb
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <div class="section-footer" style="text-align:center; padding-top:16px;">BlackStone Lodge · Clarks Summit, Pennsylvania<br/>Between Montage Mountain &amp; Elk Mountain</div>
+
+      </div>
+
+    </div>
+
+    <!-- ========== TAB BAR ========== -->
+    <nav class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="home" role="tab">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12L14 3l11 9v12a2 2 0 01-2 2h-5v-8h-8v8H5a2 2 0 01-2-2V12z"/></svg>
+        <span class="tab-label">Home</span>
+      </button>
+      <button class="tab-btn" data-tab="stay" role="tab">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11V8a2 2 0 012-2h18a2 2 0 012 2v3"/><path d="M3 20h22"/><path d="M3 15h22v5H3z"/></svg>
+        <span class="tab-label">Property</span>
+      </button>
+      <button class="tab-btn" id="tabShare" role="button" aria-label="Get App">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 3v16"/>
+          <path d="M8 13l6 6 6-6"/>
+          <path d="M6 22h16"/>
+        </svg>
+        <span class="tab-label">Get App</span>
+      </button>
+      <button class="tab-btn" data-tab="explore" role="tab">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="11"/><polygon points="18,9 15,15 9,18 12,13" fill="currentColor" fill-opacity="0.15" stroke="currentColor"/></svg>
+        <span class="tab-label">Explore</span>
+      </button>
+      <button class="tab-btn" data-tab="book" role="tab">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="20" height="20" rx="2"/><path d="M9 3v4M19 3v4M4 11h20"/><circle cx="10" cy="17" r="1.5" fill="currentColor"/><circle cx="14" cy="17" r="1.5" fill="currentColor"/><circle cx="18" cy="17" r="1.5" fill="currentColor"/></svg>
+        <span class="tab-label">Book</span>
+      </button>
+    </nav>
+
+    <!-- ========== SHEET ========== -->
+    <div class="sheet-backdrop" id="sheetBackdrop" onclick="closeSheet()"></div>
+    <div class="sheet" id="sheet">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <div class="sheet-title-placeholder"></div>
+        <button class="sheet-close" onclick="closeSheet()" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+
+    <!-- ========== TOAST ========== -->
+    <div class="toast" id="toast">Link copied</div>
+
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   AMENITIES — rendered into the Property tab
+   ============================================================ */
+const amenities = [
+  { icon: "pool",    bg: "bg-blue",     title: "Outdoor pool",           sub: "Private · event-ready",     sheet: "pool" },
+  { icon: "spa",     bg: "bg-pink",     title: "Hot-tub jacuzzi",        sub: "Apres-ski recovery",        sheet: "pool" },
+  { icon: "fish",    bg: "bg-green",    title: "Stocked fishing pond",   sub: "Cast from the dock",        sheet: "pond" },
+  { icon: "kayak",   bg: "bg-teal",     title: "Kayaks &amp; dock",      sub: "Launch anytime",           sheet: "pond" },
+  { icon: "chef",    bg: "bg-orange",   title: "Chef's kitchen",         sub: "Full appliance suite",      sheet: "chef" },
+  { icon: "wifi",    bg: "bg-indigo",   title: "5G WiFi",                sub: "Indoor &amp; outdoor",     sheet: "wifi" },
+  { icon: "bolt",    bg: "bg-yellow",   title: "EV charging",            sub: "Level 2 · free",            sheet: "ev" },
+  { icon: "park",    bg: "bg-graphite", title: "Free parking",           sub: "Ample space for SUVs",      sheet: null },
+  { icon: "desk",    bg: "bg-slate",    title: "Workspace",              sub: "Dedicated desk",            sheet: "workspace" },
+  { icon: "tree",    bg: "bg-green",    title: "5 private acres",        sub: "Zero visible neighbors",    sheet: "lodge" },
+  { icon: "lock",    bg: "bg-red",      title: "Total privacy",          sub: "No shared spaces",          sheet: "lodge" },
+  { icon: "family",  bg: "bg-blue",     title: "Family friendly",        sub: "Level access throughout",   sheet: null },
+  { icon: "loft",    bg: "bg-brown",    title: "Private loft",           sub: "Bonus space above garage",  sheet: null },
+  { icon: "events",  bg: "bg-pink",     title: "Event space",            sub: "Up to 50 guests",           sheet: "events" },
+  { icon: "sun",     bg: "bg-orange",   title: "Open sky views",         sub: "Every direction",           sheet: null },
+  { icon: "couch",   bg: "bg-indigo",   title: "Open living &amp; dining", sub: "Whole group comfortably", sheet: "living" },
+  { icon: "bath",    bg: "bg-teal",     title: "Two full baths",         sub: "Plus ensuite in master",    sheet: "master" },
+  { icon: "shield",  bg: "bg-graphite", title: "Security cameras",       sub: "Exterior only, for safety", sheet: null },
+  { icon: "light",   bg: "bg-yellow",   title: "Natural light",          sub: "Warm every room",           sheet: null },
+];
+
+const iconPaths = {
+  pool:   '<path d="M2 20c2.5-1.5 3.5-1.5 6 0s3.5 1.5 6 0 3.5-1.5 6 0 3.5 1.5 6 0"/><path d="M2 15c2.5-1.5 3.5-1.5 6 0s3.5 1.5 6 0 3.5-1.5 6 0 3.5 1.5 6 0"/><path d="M7 4v8M17 4v8"/>',
+  spa:    '<path d="M8 13c0-3 2-5 4-5s4 2 4 5"/><path d="M4 20c2-1 4-1 8-1s6 0 8 1"/><path d="M12 3v5"/>',
+  fish:   '<path d="M6 12s4-6 10-6 6 6 6 6-0 6-6 6-10-6-10-6z"/><circle cx="17" cy="11" r="0.8" fill="currentColor"/><path d="M6 12l-4-3v6l4-3z"/>',
+  kayak:  '<ellipse cx="12" cy="14" rx="10" ry="3"/><path d="M4 10l4 4M16 10l4 4"/>',
+  chef:   '<path d="M6 3v4M12 3v4M18 3v4"/><path d="M4 9h16l-1.5 10.5a2 2 0 01-2 1.5H7.5a2 2 0 01-2-1.5L4 9z"/>',
+  wifi:   '<path d="M5 12a10 10 0 0114 0"/><path d="M8.5 15.5a5 5 0 017 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/>',
+  bolt:   '<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="currentColor"/>',
+  park:   '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M10 16V8h3a3 3 0 010 6h-3"/>',
+  desk:   '<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/>',
+  tree:   '<path d="M12 2L6 12h3l-3 6h12l-3-6h3L12 2z"/><path d="M12 18v4"/>',
+  lock:   '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+  family: '<circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20v-1a5 5 0 015-5h2a5 5 0 015 5v1"/><path d="M15 20v-0.5a3.5 3.5 0 013.5-3.5h0A3.5 3.5 0 0122 19.5V20"/>',
+  loft:   '<path d="M3 21V9l9-7 9 7v12"/><path d="M9 21v-6h6v6"/>',
+  events: '<path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/>',
+  sun:    '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+  couch:  '<path d="M3 18v-6a3 3 0 013-3h12a3 3 0 013 3v6"/><path d="M3 18h18"/><path d="M5 9V7a2 2 0 012-2h10a2 2 0 012 2v2"/>',
+  bath:   '<path d="M4 12V6a2 2 0 014 0"/><path d="M2 12h20v4a4 4 0 01-4 4H6a4 4 0 01-4-4v-4z"/><path d="M6 20v2M18 20v2"/>',
+  shield: '<path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/>',
+  light:  '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M8 14a6 6 0 118 0c-1 1-1.5 2-1.5 3h-5c0-1-0.5-2-1.5-3z"/>',
+};
+
+const amenityList = document.getElementById("amenityList");
+const chevSvg = '<svg viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,6.5 1,12"/></svg>';
+amenities.forEach(a => {
+  const tag = a.sheet ? "button" : "div";
+  const row = document.createElement(tag);
+  row.className = "row";
+  if (a.sheet) row.onclick = () => openSheet(a.sheet);
+  row.innerHTML = `
+    <div class="row-icon ${a.bg}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${iconPaths[a.icon]}</svg>
+    </div>
+    <div class="row-content">
+      <div class="row-title">${a.title}</div>
+      <div class="row-subtitle">${a.sub}</div>
+    </div>
+    ${a.sheet ? '<div class="row-chevron">' + chevSvg + '</div>' : ''}`;
+  amenityList.appendChild(row);
+});
+
+/* ============================================================
+   EXPLORE ATTRACTIONS
+   ============================================================ */
+const attractions = [
+  {
+    id: "montage", cat: "mountain", icon: "snow", bg: "bg-blue",
+    title: "Montage Mountain",
+    sub: "27 trails · night skiing · terrain parks",
+    distance: "~10 min",
+    hero: "grad-snow",
+    heroKicker: "Ski & Waterpark",
+    heroTitle: "Montage Mountain",
+    body: "NEPA's home mountain — 140 skiable acres across 27 trails, 100% snowmaking, full-mountain night skiing, and two terrain parks. White Lightning ranks among the steepest runs in the Eastern U.S.",
+    facts: [
+      ["27 trails", "Green through double-black"],
+      ["1,000 ft", "Vertical drop"],
+      ["140 acres", "Skiable terrain"],
+      ["Indy Pass", "Member resort"],
+    ],
+    link: "https://www.montagemountainresorts.com/",
+  },
+  {
+    id: "elk", cat: "mountain", icon: "mountain", bg: "bg-indigo",
+    title: "Elk Mountain",
+    sub: "28 trails · classic family-owned mountain",
+    distance: "~30 min",
+    hero: "grad-night",
+    heroKicker: "Premier NEPA Skiing",
+    heroTitle: "Elk Mountain",
+    body: "Beloved for consistent natural snowfall and trail diversity — a classic family-owned mountain in the Endless Mountains region.",
+    facts: [
+      ["28 trails", "Novice to expert"],
+      ["1,000+ ft", "Vertical drop"],
+      ["Natural snow", "Strong record"],
+    ],
+    link: "https://www.elkskiarea.com/",
+  },
+  {
+    id: "waterpark", cat: "mountain", icon: "wave", bg: "bg-teal",
+    title: "Montage Waterpark",
+    sub: "Wave pool · Tundra Tornado · lazy river",
+    distance: "~10 min",
+    hero: "grad-pool",
+    heroKicker: "Memorial Day – Labor Day",
+    heroTitle: "Montage Waterpark",
+    body: "When the snow melts, Montage transforms into NEPA's most popular waterpark — wave pool, lazy river, ProSlide Tundra Tornado, and dedicated kids' areas.",
+    facts: [
+      ["Tundra Tornado", "Signature slide"],
+      ["Wave pool", "All-day floating"],
+      ["21+ nights", "Adults-only evenings"],
+    ],
+    link: "https://www.montagemountainresorts.com/",
+  },
+  {
+    id: "ricketts", cat: "nature", icon: "water", bg: "bg-green",
+    title: "Ricketts Glen State Park",
+    sub: "22 waterfalls · #1 hike in Pennsylvania",
+    distance: "~45 min",
+    hero: "grad-forest",
+    heroKicker: "13,050 acres",
+    heroTitle: "Ricketts Glen",
+    body: "Rated the #1 hike in Pennsylvania — 22 named waterfalls along a 7.2-mile loop through old-growth forest. Ganoga Falls drops 94 feet.",
+    facts: [
+      ["22 falls", "Named waterfalls"],
+      ["94 ft", "Ganoga Falls height"],
+      ["Lake Jean", "245 acres · swimming"],
+    ],
+    link: "https://www.dcnr.pa.gov/StateParks/FindAPark/RickettsGlenStatePark/",
+  },
+  {
+    id: "lackawanna", cat: "nature", icon: "water", bg: "bg-teal",
+    title: "Lackawanna State Park",
+    sub: "198-acre lake · hiking · boating",
+    distance: "~20 min",
+    hero: "grad-forest",
+    heroKicker: "Four-season outdoors",
+    heroTitle: "Lackawanna State Park",
+    body: "NEPA's four-season outdoor escape — a 198-acre lake anchoring 1,400 acres of forest. Fishing, rowboats, swimming beach, and hiking.",
+    facts: [
+      ["1,400 acres", "Park size"],
+      ["198 acres", "Lake size"],
+      ["Bass · Trout", "Fishing"],
+    ],
+    link: "https://www.dcnr.pa.gov/StateParks/FindAPark/LackawannaStatePark/",
+  },
+  {
+    id: "nayaug", cat: "nature", icon: "tree", bg: "bg-green",
+    title: "Nay Aug Park & Gorge",
+    sub: "Scranton's gorge · zoo · pool · trails",
+    distance: "~15 min",
+    hero: "grad-forest",
+    heroKicker: "112-acre urban park",
+    heroTitle: "Nay Aug Park",
+    body: "Built around a dramatic gorge carved by Roaring Brook — overlook bridges, trails, a free zoo, outdoor pool, and the Everhart Museum.",
+    facts: [
+      ["Free zoo", "Local & exotic wildlife"],
+      ["Everhart Museum", "Natural history & art"],
+      ["Olympic pool", "Summer season"],
+    ],
+    link: "https://www.scrantonpa.gov/departments/parks-and-recreation/parks/nay-aug-park/",
+  },
+  {
+    id: "wallenpaupack", cat: "nature", icon: "boat", bg: "bg-blue",
+    title: "Lake Wallenpaupack",
+    sub: "5,700 acres · boating · lakefront dining",
+    distance: "~45 min",
+    hero: "grad-pool",
+    heroKicker: "52 miles of shoreline",
+    heroTitle: "Lake Wallenpaupack",
+    body: "One of Pennsylvania's largest lakes — 5,700 acres in the Poconos. Boating, fishing, jet-skis, and lakefront restaurants make it a perfect summer day trip.",
+    facts: [
+      ["5,700 acres", "Open water"],
+      ["52 miles", "Shoreline"],
+      ["Bass · Walleye", "Pike · Perch"],
+    ],
+    link: "https://www.lakewallenpaupack.com/",
+  },
+  {
+    id: "heritage", cat: "nature", icon: "trail", bg: "bg-brown",
+    title: "Heritage Explorer Trail",
+    sub: "Paved rail-trail · walk · bike",
+    distance: "~5 min",
+    hero: "grad-forest",
+    heroKicker: "Right out the door",
+    heroTitle: "Heritage Explorer Trail",
+    body: "The Lackawanna Heritage Valley Trail runs through Clarks Summit along the old DL&W Railroad corridor — paved, accessible, and ideal for morning runs or family walks.",
+    facts: [
+      ["Paved", "Multi-use trail"],
+      ["Historic", "DL&W railroad corridor"],
+      ["Interpretive", "Signage throughout"],
+    ],
+    link: "https://www.lackawannaheritagevalley.org/",
+  },
+  {
+    id: "delaware", cat: "nature", icon: "mountain", bg: "bg-green",
+    title: "Delaware Water Gap NRA",
+    sub: "70,000 acres · waterfalls · Appalachian Trail",
+    distance: "~1 hr",
+    hero: "grad-forest",
+    heroKicker: "National Recreation Area",
+    heroTitle: "Delaware Water Gap",
+    body: "70,000 acres of federally protected wilderness along the PA/NJ border — world-class fly fishing, stunning waterfalls, swimming holes, and sections of the Appalachian Trail. Free entry.",
+    facts: [
+      ["70,000 ac", "Federal wilderness"],
+      ["Dingmans Falls", "Spectacular hike"],
+      ["Free entry", "No fee"],
+    ],
+    link: "https://www.nps.gov/dewa/",
+  },
+  {
+    id: "steamtown", cat: "culture", icon: "train", bg: "bg-red",
+    title: "Steamtown National Historic Site",
+    sub: "Largest U.S. steam locomotive collection",
+    distance: "~20 min",
+    hero: "grad-chef",
+    heroKicker: "National Park Service",
+    heroTitle: "Steamtown",
+    body: "A National Park Service site in downtown Scranton preserving one of America's largest steam locomotive collections — set in the original DL&W rail yard.",
+    facts: [
+      ["NPS site", "America the Beautiful pass"],
+      ["Working roundhouse", "& turntable"],
+      ["Excursion rides", "Seasonal"],
+    ],
+    link: "https://www.nps.gov/stea/",
+  },
+  {
+    id: "coalmine", cat: "culture", icon: "mine", bg: "bg-graphite",
+    title: "Lackawanna Coal Mine Tour",
+    sub: "300 feet underground · authentic anthracite mine",
+    distance: "~20 min",
+    hero: "grad-night",
+    heroKicker: "One-of-a-kind",
+    heroTitle: "Coal Mine Tour",
+    body: "Descend 300 feet underground into an authentic anthracite coal mine via mine car — a genuinely unique experience that reveals NEPA's industrial heritage.",
+    facts: [
+      ["300 ft", "Underground depth"],
+      ["Guided tour", "Mine car descent"],
+      ["Anthracite Museum", "On-site"],
+    ],
+    link: "https://anthracitemuseum.org/lackawanna-coal-mine-tour/",
+  },
+  {
+    id: "houdini", cat: "culture", icon: "magic", bg: "bg-purple",
+    title: "Houdini Museum",
+    sub: "World's only Houdini museum · live magic",
+    distance: "~20 min",
+    hero: "grad-night",
+    heroKicker: "World's only",
+    heroTitle: "Houdini Museum",
+    body: "The world's only museum dedicated entirely to Harry Houdini — rare film footage of his actual escape performances, original artifacts, and live magic shows included with admission.",
+    facts: [
+      ["Only one", "Worldwide"],
+      ["Rare footage", "Actual escapes"],
+      ["Live magic", "Included"],
+    ],
+    link: "https://www.houdini.org/",
+  },
+  {
+    id: "cultural", cat: "culture", icon: "theater", bg: "bg-pink",
+    title: "Scranton Cultural Center",
+    sub: "Historic 1930 Masonic Temple · Broadway",
+    distance: "~20 min",
+    hero: "grad-sunset",
+    heroKicker: "Premier performing arts",
+    heroTitle: "Cultural Center",
+    body: "Housed in the stunning 1930 Masonic Temple — Broadway touring shows, nationally touring concerts, film screenings, and galas year-round.",
+    facts: [
+      ["1930 Temple", "Landmark venue"],
+      ["Broadway tours", "Touring shows"],
+      ["Grand ballroom", "Private events"],
+    ],
+    link: "https://www.scrantoncultural.org/",
+  },
+  {
+    id: "clarks", cat: "culture", icon: "dining", bg: "bg-orange",
+    title: "Clarks Summit Dining",
+    sub: "State Street · walkable restaurants",
+    distance: "~5 min",
+    hero: "grad-sunset",
+    heroKicker: "Walk from the lodge",
+    heroTitle: "State Street",
+    body: "State Street hosts a vibrant dining scene — State Street Grill, Atami Sushi, Silver Spoon Diner, Colarusso's Cafe, and Nickie's Fabulous Hoagies.",
+    facts: [
+      ["State Street Grill", "American · cocktails"],
+      ["Atami Sushi", "Japanese · fusion"],
+      ["Nickie's Hoagies", "Local institution"],
+    ],
+    link: "https://www.tripadvisor.com/Restaurants-g52370-Clarks_Summit_Pennsylvania.html",
+  },
+  {
+    id: "scranton", cat: "culture", icon: "city", bg: "bg-indigo",
+    title: "Downtown Scranton",
+    sub: "Craft breweries · The Office · boutique shops",
+    distance: "~20 min",
+    hero: "grad-sunset",
+    heroKicker: "The Electric City",
+    heroTitle: "Downtown Scranton",
+    body: "A thriving cultural scene with craft breweries, farm-to-table restaurants, galleries, and boutique shops — world-famous as the setting for NBC's The Office.",
+    facts: [
+      ["Craft breweries", "Downtown taprooms"],
+      ["Farm-to-table", "NEPA sourced"],
+      ["The Office", "Filming locations"],
+    ],
+    link: "https://www.visitnepa.org/scranton/",
+  },
+  {
+    id: "ice", cat: "culture", icon: "ice", bg: "bg-teal",
+    title: "Festival of Ice",
+    sub: "60+ ice sculptures · free · live music",
+    distance: "~5 min",
+    hero: "grad-snow",
+    heroKicker: "Late January · annual",
+    heroTitle: "Festival of Ice",
+    body: "Now in its 22nd year — 60+ hand-carved ice sculptures transform State Street with live carving, a kickoff parade, music, and local food vendors. Completely free.",
+    facts: [
+      ["60+ sculptures", "Hand-carved"],
+      ["Free admission", "No tickets"],
+      ["Late January", "Annual tradition"],
+    ],
+    link: "https://www.visitnepa.org/events/major-events-and-festivals/clarks-summit-festival-of-ice/",
+  },
+];
+
+const exploreIcons = {
+  snow:    '<polygon points="12,3 22,20 2,20" fill="currentColor"/>',
+  mountain:'<path d="M3 20l7-12 4 7 3-5 4 10z" fill="currentColor"/>',
+  wave:    '<path d="M2 15c3-2 5-2 8 0s5 2 8 0 3-1 4-1"/><path d="M2 10c3-2 5-2 8 0s5 2 8 0 3-1 4-1"/>',
+  water:   '<path d="M12 3s-6 8-6 12a6 6 0 0012 0c0-4-6-12-6-12z" fill="currentColor"/>',
+  tree:    '<path d="M12 2L6 12h3l-3 6h12l-3-6h3L12 2z" fill="currentColor"/><path d="M12 18v4" stroke="currentColor"/>',
+  boat:    '<path d="M3 16h18l-2 4H5z" fill="currentColor"/><path d="M12 3v10M12 3l6 9H6z" fill="currentColor"/>',
+  trail:   '<path d="M4 20c2-4 4-4 6-6s2-4 4-6 4-2 6-2"/><circle cx="20" cy="6" r="1.5" fill="currentColor"/>',
+  train:   '<rect x="5" y="4" width="14" height="13" rx="2"/><circle cx="9" cy="19" r="2" fill="currentColor"/><circle cx="15" cy="19" r="2" fill="currentColor"/><path d="M5 11h14"/>',
+  mine:    '<path d="M3 12l9-8 9 8"/><path d="M6 12v7h12v-7"/><path d="M11 19v-4h2v4"/>',
+  magic:   '<path d="M15 4l-9 9 3 3 9-9z" fill="currentColor"/><path d="M18 1l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="currentColor"/>',
+  theater: '<path d="M3 8a5 5 0 0110 0v4a5 5 0 01-10 0z"/><path d="M11 8a5 5 0 0110 0v4a5 5 0 01-10 0z"/>',
+  dining:  '<path d="M6 3v18M6 7h3v6a3 3 0 01-3 0"/><path d="M16 3c-2 0-3 4-3 7a3 3 0 003 3v8"/>',
+  city:    '<rect x="3" y="9" width="6" height="12"/><rect x="10" y="5" width="5" height="16"/><rect x="16" y="12" width="5" height="9"/>',
+  ice:     '<path d="M12 2v20M4.5 6l15 12M4.5 18l15-12"/><path d="M12 6l-2-2M12 6l2-2M12 18l-2 2M12 18l2 2"/>',
+};
+
+const exploreList = document.getElementById("exploreList");
+
+function renderExplore(filter) {
+  const filtered = filter === "all" ? attractions : attractions.filter(a => a.cat === filter);
+  const groups = {};
+  filtered.forEach(a => { (groups[a.cat] ||= []).push(a); });
+  const catLabel = { mountain: "Ski & Mountains", nature: "Nature & Outdoors", culture: "Culture & Towns" };
+  const order = ["mountain", "nature", "culture"];
+
+  exploreList.innerHTML = "";
+  order.forEach(cat => {
+    if (!groups[cat]) return;
+    const hdr = document.createElement("div");
+    hdr.className = "section-header";
+    hdr.textContent = catLabel[cat];
+    exploreList.appendChild(hdr);
+
+    const grp = document.createElement("div");
+    grp.className = "inset-group";
+    groups[cat].forEach(a => {
+      const row = document.createElement("button");
+      row.className = "row";
+      row.onclick = () => openSheet(a.id);
+      row.innerHTML = `
+        <div class="row-icon lg ${a.bg}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${exploreIcons[a.icon] || ''}</svg>
+        </div>
+        <div class="row-content">
+          <div class="row-title">${a.title}</div>
+          <div class="row-subtitle">${a.sub}</div>
+        </div>
+        <span class="badge-distance">${a.distance}</span>
+        <div class="row-chevron"><svg viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,6.5 1,12"/></svg></div>`;
+      grp.appendChild(row);
+    });
+    exploreList.appendChild(grp);
+  });
+}
+renderExplore("all");
+
+document.querySelectorAll("#exploreSeg .seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#exploreSeg .seg-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderExplore(btn.dataset.filter);
+  });
+});
+
+/* Navigate to Explore tab with a specific filter pre-selected */
+function goExploreFilter(filter) {
+  switchTab("explore");
+  document.querySelectorAll("#exploreSeg .seg-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.filter === filter);
+  });
+  renderExplore(filter);
+}
+
+/* ============================================================
+   SHEET CONTENT — for amenities AND attractions
+   ============================================================ */
+const sheets = {
+  lodge: {
+    photoKey: "lodge", kicker: "Five private acres", title: "The Lodge",
+    body: "Blackstone Lodge sits on five secluded acres in Clarks Summit — a truly private sanctuary where the only neighbors are white-tailed deer and birdsong. Rare seclusion with polished comfort, perfectly positioned between Montage and Elk Mountain.",
+    facts: [["5 acres", "Private grounds"], ["Zero neighbors", "Total seclusion"], ["Between mountains", "10 and 30 minutes away"], ["Up to 8 guests", "3 BR · 2 BA · loft"]],
+  },
+  pool: {
+    photoKey: "pool", hero: "grad-pool", kicker: "Outdoor · Private", title: "Pool & Jacuzzi",
+    body: "The centerpiece of Blackstone Lodge's outdoor living. A sparkling private pool paired with a bubbling hot-tub jacuzzi — perfect for unwinding after the mountain, poolside events, or late-night stargazing soaks.",
+    facts: [["Private", "No schedules, no strangers"], ["Apres-ski", "Jacuzzi recovery"], ["Event-ready", "Up to 50 guests"], ["Level access", "Family-friendly"]],
+  },
+  pond: {
+    photoKey: "pond", hero: "grad-pond", kicker: "Stocked · Kayaks", title: "Kayak Pond & Dock",
+    body: "A serene private pond sits at the heart of the property — stocked with fish, equipped with a dock, and ready with kayaks. No crowds, no boat traffic.",
+    facts: [["Kayaks included", "Launch anytime"], ["Stocked", "Bass and more"], ["Dock", "Wildlife watching"], ["More kayaks", "On request"]],
+  },
+  chef: {
+    photoKey: "kitchen", hero: "grad-chef", kicker: "Fully Equipped", title: "Chef's Kitchen",
+    body: "A spacious chef-caliber kitchen with everything needed to cook for the whole crew — open-plan design flows into the dining room for family breakfasts and group dinners.",
+    facts: [["Full suite", "Range, oven, fridge, dishwasher"], ["Cookware", "Premium tools & bakeware"], ["Open plan", "Seats the full group"], ["Natural light", "Peaceful views"]],
+  },
+  living: {
+    photoKey: "living", kicker: "Open-plan · Light-filled", title: "Living Room",
+    body: "An open-plan living space that flows into the dining and kitchen areas — natural light, comfortable seating, and a smart TV for cozy nights in after the mountain.",
+    facts: [["Open plan", "Flows to dining"], ["Natural light", "Warm and bright"], ["Smart TV", "Streaming included"]],
+  },
+  ev: {
+    hero: "grad-night", kicker: "Level 2 · On-site", title: "EV Charging",
+    body: "Arrive in your EV and depart fully charged. One of the few NEPA properties with dedicated EV charging — no range anxiety, no detours.",
+    facts: [["Level 2", "Compatible with most EVs"], ["Free", "Included in every stay"], ["Flat parking", "SUVs & trucks welcome"]],
+  },
+  wifi: {
+    hero: "grad-night", kicker: "Blazing fast", title: "5G WiFi & Streaming",
+    body: "Stay connected at lightning speed with 5G WiFi blanketing the entire property — indoors and outdoors. Smart TVs with streaming in living areas and bedrooms, plus a dedicated workspace.",
+    facts: [["5G coverage", "House and outdoor areas"], ["Smart TVs", "Streaming included"], ["Work-ready", "Dedicated desk and power"]],
+  },
+  workspace: {
+    hero: "grad-night", kicker: "Remote-ready", title: "Dedicated Workspace",
+    body: "A dedicated workspace with desk and power access — work remotely while truly escaping the ordinary. 5G WiFi means video calls and file transfers run without a hitch.",
+    facts: [["Desk & chair", "Comfortable all-day setup"], ["Power outlets", "Convenient access"], ["5G WiFi", "Reliable for video calls"]],
+  },
+  events: {
+    photoKey: "pool", hero: "grad-sunset", kicker: "Up to 50 guests", title: "Event Hosting",
+    body: "Reunion, birthday, graduation, wedding party, or corporate retreat — Blackstone Lodge's open grounds and pool area create a stunning private backdrop for events of any scale.",
+    facts: [["Tables & chairs", "For up to 50 guests on request"], ["5 private acres", "Lawn games, dining, or ceremonies"], ["Pool & pond", "Natural event backdrop"], ["Inquire via Airbnb", "Arrange your setup in advance"]],
+    link: "https://www.airbnb.com/rooms/1502122010464597511",
+  },
+  master: {
+    photoKey: "master", hero: "grad-sunset", kicker: "Suite · Ensuite", title: "Master Suite",
+    body: "The master suite anchors the lodge — a king bed, ensuite bath, and peaceful views across the property.",
+    facts: [["1 King bed", "Premium linens"], ["Ensuite bath", "Private"], ["Natural light", "Wakes you gently"]],
+  },
+  bed2: {
+    photoKey: "bed2", hero: "grad-dawn", kicker: "Bedroom", title: "Bedroom Two",
+    body: "A comfortable queen room thoughtfully furnished — ideal for couples or single travelers.",
+    facts: [["1 Queen bed", "Premium linens"], ["Shared bath", "Nearby"]],
+  },
+  bed3: {
+    photoKey: "bed3", hero: "grad-dawn", kicker: "Bedroom", title: "Bedroom Three",
+    body: "A second queen room — equally comfortable for couples, friends, or family.",
+    facts: [["1 Queen bed", "Premium linens"], ["Shared bath", "Nearby"]],
+  },
+};
+
+// Merge attractions into sheet dictionary
+attractions.forEach(a => {
+  sheets[a.id] = {
+    hero: a.hero, kicker: a.heroKicker, title: a.heroTitle,
+    body: a.body, facts: a.facts, link: a.link,
+  };
+});
+
+/* ============================================================
+   TAB SWITCHING
+   ============================================================ */
+const scrollView = document.getElementById("scrollView");
+const navBar = document.getElementById("navBar");
+const navTitle = document.getElementById("navTitle");
+
+function switchTab(tab) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tab}`));
+  scrollView.scrollTop = 0;
+  const activePanel = document.getElementById(`tab-${tab}`);
+  navTitle.textContent = activePanel.dataset.title || "Blackstone Lodge";
+  // Hydrate any photos that were hidden until now
+  hydrateAll(activePanel);
+  // restart animation
+  activePanel.classList.remove("active");
+  void activePanel.offsetWidth;
+  activePanel.classList.add("active");
+}
+
+document.querySelectorAll(".tab-btn[data-tab]").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+/* ============================================================
+   SCROLL-BASED NAV BAR
+   ============================================================ */
+scrollView.addEventListener("scroll", () => {
+  if (scrollView.scrollTop > 44) navBar.classList.add("scrolled");
+  else navBar.classList.remove("scrolled");
+}, { passive: true });
+
+/* ============================================================
+   PROPERTY PHOTOS — proxied through wsrv.nl (Airbnb CDN blocks
+   direct hotlinking). Always use the proxy format.
+   ============================================================ */
+const PHOTO_BASE = "https://wsrv.nl/?url=";
+const photos = {
+  lodge:   "a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/2d765670-a096-45ae-bacc-71898e1b9e03.png",
+  pond:    "a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/d10aeeb3-0316-4152-b5af-277e9db36e9c.png",
+  pool:    "a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/6d362fa8-4e42-4788-9f94-6fa22ecfa757.png",
+  kitchen: "a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/e1340816-283b-445b-a08a-fea9cf5f9dc8.png",
+  living:  "a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/a1ab7ff2-cfa5-4bab-bd4e-b60a0b6dcd4a.png",
+  master:  "a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/40dc6362-4a7f-4bae-8dad-03a21ed892e5.jpeg",
+  bed2:    "a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/3f69ff3a-0a86-4b38-bad3-e4d370dd1b13.jpeg",
+  bed3:    "a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/db99c05c-0fba-476c-85ae-6d80ce4004cb.jpeg",
+};
+function imgUrl(key, w = 600) {
+  const raw = photos[key];
+  if (!raw) return "";
+  return `${PHOTO_BASE}${raw}&w=${w}&output=jpg&q=85`;
+}
+
+/* Lazy-load any <img data-src="KEY" data-w="..."> via proxy with fade-in.
+   Observes DOM mutations so dynamically-inserted images (e.g., sheet content)
+   are picked up automatically. */
+function hydrateImg(img) {
+  if (img.__hydrated) return;
+  img.__hydrated = true;
+  const key = img.dataset.src;
+  const w = parseInt(img.dataset.w || "600", 10);
+  const src = imgUrl(key, w);
+  if (!src) return;
+  const probe = new Image();
+  probe.onload = () => { img.src = src; img.classList.add("loaded"); };
+  probe.onerror = () => { img.classList.add("error"); };
+  probe.src = src;
+}
+function hydrateAll(root = document) {
+  root.querySelectorAll("img[data-src]").forEach(hydrateImg);
+}
+hydrateAll();
+
+/* ============================================================
+   SHEET OPEN/CLOSE — photo hero when photoKey is present
+   ============================================================ */
+const sheet = document.getElementById("sheet");
+const sheetBackdrop = document.getElementById("sheetBackdrop");
+const sheetBody = document.getElementById("sheetBody");
+
+function openSheet(id) {
+  const data = sheets[id];
+  if (!data) return;
+  const heroClass = data.photoKey ? "has-photo" : (data.hero || "grad-night");
+  const heroMedia = data.photoKey
+    ? `<img class="photo" data-src="${data.photoKey}" data-w="800" alt="${data.title}"/>`
+    : "";
+  sheetBody.innerHTML = `
+    <div class="sheet-hero ${heroClass}">
+      ${heroMedia}
+      <div class="sheet-hero-content">
+        <div class="sheet-hero-kicker">${data.kicker}</div>
+        <div class="sheet-hero-title">${data.title}</div>
+      </div>
+    </div>
+    <p>${data.body}</p>
+    ${data.facts && data.facts.length ? `
+      <div class="section-header">Highlights</div>
+      <div class="inset-group">
+        ${data.facts.map(f => `
+          <div class="row">
+            <div class="row-content">
+              <div class="row-title">${f[0]}</div>
+              <div class="row-subtitle">${f[1]}</div>
+            </div>
+          </div>`).join("")}
+      </div>` : ""}
+    ${data.link ? `
+      <a class="primary-btn" href="${data.link}" target="_blank" rel="noopener" style="margin-top:20px;">
+        Visit Official Site
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+      </a>` : `
+      <a class="primary-btn" href="https://www.airbnb.com/rooms/1502122010464597511" target="_blank" rel="noopener" style="margin-top:20px;">
+        Book on Airbnb
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+      </a>`}
+  `;
+  hydrateAll(sheetBody);
+  sheetBackdrop.classList.add("open");
+  sheet.classList.add("open");
+}
+function closeSheet() {
+  sheet.classList.remove("open");
+  sheetBackdrop.classList.remove("open");
+}
+
+/* Gallery strip taps — map tile index to the right sheet */
+const galleryMap = ["lodge", "pool", "pond", "chef", "living", "master", "bed2", "bed3"];
+function openGallery(i) {
+  openSheet(galleryMap[i] || "lodge");
+}
+
+/* ============================================================
+   GET THE APP — PWA install guide + share fallback
+   Detects if already running as installed PWA.
+   ============================================================ */
+const SHARE_URL = "https://blackstonelodge.org";
+const SHARE_TITLE = "Blackstone Lodge";
+const SHARE_TEXT = "Private 5-acre NEPA retreat between Montage and Elk Mountain.";
+
+const isStandalone = window.matchMedia("(display-mode: standalone)").matches
+  || window.navigator.standalone === true;
+
+/* iOS share icon (square + arrow up) inline SVG for the step instructions */
+const shareIconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v14"/><path d="M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5"/></svg>`;
+
+function openInstallSheet() {
+  const iconHref = document.querySelector('link[rel="icon"]')?.href || "";
+
+  const installedHtml = `
+    <div class="install-header">
+      <div class="install-app-icon">
+        ${iconHref ? `<img src="${iconHref}" alt="Blackstone Lodge"/>` : ""}
+      </div>
+      <div class="install-title">You're in the app!</div>
+      <div class="install-subtitle">Blackstone Lodge is installed on your home screen. Share it with friends and family.</div>
+    </div>
+    <div class="installed-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      Installed on your device
+    </div>
+    <button class="share-alt" data-action="native-share">Share with friends &amp; family</button>
+    <button class="share-alt" data-action="copy" style="margin-top:4px;">Copy link</button>
+    <button class="share-cancel" data-action="close">Done</button>
+  `;
+
+  const installHtml = `
+    <div class="install-header">
+      <div class="install-app-icon">
+        ${iconHref ? `<img src="${iconHref}" alt="Blackstone Lodge"/>` : ""}
+      </div>
+      <div class="install-title">Get Blackstone Lodge</div>
+      <div class="install-subtitle">Add to your home screen for instant access — works like a native app, no app store needed.</div>
+    </div>
+
+    <div class="section-header">How to install</div>
+    <div class="inset-group">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-text">Open <strong>blackstonelodge.org</strong> in Safari</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-text">Tap the <strong>Share</strong> button in Safari's toolbar</div>
+        <div class="step-icon">${shareIconSvg}</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-text">Scroll down and tap <strong>"Add to Home Screen"</strong></div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-text">Tap <strong>"Add"</strong> — Blackstone Lodge appears on your home screen</div>
+      </div>
+    </div>
+    <div class="section-footer" style="text-align:center;padding-bottom:10px;">Works on iPhone, iPad, and Android. Full-screen, no browser chrome.</div>
+
+    <button class="share-alt" data-action="native-share">Share link with someone</button>
+    <button class="share-alt" data-action="copy" style="margin-top:4px;">Copy link to clipboard</button>
+    <button class="share-cancel" data-action="close">Close</button>
+  `;
+
+  sheetBody.innerHTML = isStandalone ? installedHtml : installHtml;
+
+  sheetBody.querySelectorAll("[data-action]").forEach(el => {
+    el.addEventListener("click", () => handleInstallAction(el.dataset.action));
+  });
+
+  sheetBackdrop.classList.add("open");
+  sheet.classList.add("open");
+}
+
+async function handleInstallAction(action) {
+  closeSheet();
+  await new Promise(r => setTimeout(r, 260));
+
+  switch (action) {
+    case "native-share":
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL });
+        } catch (e) {
+          if (e.name !== "AbortError") {
+            const ok = await copyText(SHARE_URL);
+            showToast(ok ? "Link copied — paste it anywhere" : "Visit blackstonelodge.org to share");
+          }
+        }
+      } else {
+        const ok = await copyText(SHARE_URL);
+        showToast(ok ? "Link copied — paste it anywhere" : "Visit blackstonelodge.org");
+      }
+      break;
+    case "copy":
+      const ok = await copyText(SHARE_URL);
+      showToast(ok ? "Link copied" : "Visit blackstonelodge.org");
+      break;
+    case "close":
+    default:
+      break;
+  }
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none;";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    const ok = document.execCommand("copy");
+    ta.remove();
+    if (ok) return true;
+  } catch (e) {}
+  return false;
+}
+
+function showToast(message) {
+  const t = document.getElementById("toast");
+  t.textContent = message;
+  t.classList.add("show");
+  clearTimeout(showToast._id);
+  showToast._id = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+document.getElementById("tabShare").addEventListener("click", () => {
+  openInstallSheet();
+});
+
+/* Prevent iOS over-scroll bounce outside scroll-view */
+document.addEventListener("touchmove", (e) => {
+  if (!e.target.closest(".scroll-view, .sheet-body")) e.preventDefault();
+}, { passive: false });
+
+/* ============================================================
+   SERVICE WORKER — register for offline PWA support
+   ============================================================ */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
 </script>
+
 </body>
 </html>
