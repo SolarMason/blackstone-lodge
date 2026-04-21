@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#E88AA3" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#141B3E" media="(prefers-color-scheme: dark)" />
 <meta name="apple-mobile-web-app-title" content="Blackstone" />
-<title>Blackstone Lodge — Private 5-Acre Retreat · Clarks Summit, PA</title>
+<title>Black Stone Lodge — Private 5-Acre Retreat · Clarks Summit, PA</title>
 
 <!-- Favicon & App Icons -->
 <link rel="icon" href="/favicon.ico" sizes="48x48"/>
@@ -668,7 +668,7 @@ button.row:active, a.row:active { background-color: var(--fill-tertiary); }
   flex-shrink: 0;
   position: absolute;
   bottom: 0; left: 0; right: 0;
-  padding-bottom: max(var(--safe-bottom), 8px);
+  padding-bottom: max(env(safe-area-inset-bottom, 20px), 20px);
   background: var(--tab-blur);
   backdrop-filter: saturate(180%) blur(24px);
   -webkit-backdrop-filter: saturate(180%) blur(24px);
@@ -678,18 +678,19 @@ button.row:active, a.row:active { background-color: var(--fill-tertiary); }
   z-index: 100;
 }
 .tab-btn {
-  padding: 8px 4px 6px;
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 7px 4px 4px;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
   color: var(--label-secondary);
   transition: color 0.15s ease, transform 0.15s ease;
 }
 .tab-btn:active { transform: scale(0.92); }
-.tab-btn svg { width: 26px; height: 26px; }
+.tab-btn svg { width: 24px; height: 24px; }
 .tab-btn.active { color: var(--ios-blue); }
 .tab-label {
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0;
+  line-height: 1;
 }
 
 /* Home indicator hint (desktop only) */
@@ -1200,7 +1201,7 @@ button.row:active, a.row:active { background-color: var(--fill-tertiary); }
     <!-- ========== NAV BAR ========== -->
     <div class="nav-bar" id="navBar">
       <div class="nav-bar-inner">
-        <div class="nav-title-compact" id="navTitle">Blackstone Lodge</div>
+        <div class="nav-title-compact" id="navTitle">BLACK STONE LODGE</div>
       </div>
     </div>
 
@@ -1208,15 +1209,15 @@ button.row:active, a.row:active { background-color: var(--fill-tertiary); }
     <div class="scroll-view" id="scrollView">
 
       <!-- ====== HOME ====== -->
-      <div class="tab-panel active" id="tab-home" data-title="Blackstone Lodge">
+      <div class="tab-panel active" id="tab-home" data-title="BLACK STONE LODGE">
 
-        <div class="large-title">Blackstone Lodge</div>
+        <div class="large-title">BLACK STONE LODGE</div>
         <div class="large-subtitle">Clarks Summit · Pennsylvania</div>
 
         <!-- Hero -->
         <div class="hero-wrap">
           <div class="hero">
-            <img class="photo" data-src="lodge" data-w="1000" alt="Blackstone Lodge exterior"/>
+            <img class="photo" data-src="lodge" data-w="1000" alt="BLACK STONE LODGE exterior"/>
             <div class="hero-overlay"></div>
             <div class="hero-content">
               <div class="hero-chip"><span class="dot"></span> Available · Book direct</div>
@@ -1782,7 +1783,7 @@ button.row:active, a.row:active { background-color: var(--fill-tertiary); }
           Book on Airbnb
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
         </a>
-        <div class="section-footer" style="text-align:center; padding-top:16px;">BlackStone Lodge · Clarks Summit, Pennsylvania<br/>Between Montage Mountain &amp; Elk Mountain</div>
+        <div class="section-footer" style="text-align:center; padding-top:16px;">BLACK STONE LODGE · Clarks Summit, Pennsylvania<br/>Between Montage Mountain &amp; Elk Mountain</div>
 
       </div>
 
@@ -2245,12 +2246,12 @@ function goExploreFilter(filter) {
 const sheets = {
   lodge: {
     photoKey: "lodge", kicker: "Five private acres", title: "The Lodge",
-    body: "Blackstone Lodge sits on five secluded acres in Clarks Summit — a truly private sanctuary where the only neighbors are white-tailed deer and birdsong. Rare seclusion with polished comfort, perfectly positioned between Montage and Elk Mountain.",
+    body: "Black Stone Lodge sits on five secluded acres in Clarks Summit — a truly private sanctuary where the only neighbors are white-tailed deer and birdsong. Rare seclusion with polished comfort, perfectly positioned between Montage and Elk Mountain.",
     facts: [["5 acres", "Private grounds"], ["Zero neighbors", "Total seclusion"], ["Between mountains", "10 and 30 minutes away"], ["Up to 8 guests", "3 BR · 2 BA · loft"]],
   },
   pool: {
     photoKey: "pool", hero: "grad-pool", kicker: "Outdoor · Private", title: "Pool & Jacuzzi",
-    body: "The centerpiece of Blackstone Lodge's outdoor living. A sparkling private pool paired with a bubbling hot-tub jacuzzi — perfect for unwinding after the mountain, poolside events, or late-night stargazing soaks.",
+    body: "The centerpiece of Black Stone Lodge's outdoor living. A sparkling private pool paired with a bubbling hot-tub jacuzzi — perfect for unwinding after the mountain, poolside events, or late-night stargazing soaks.",
     facts: [["Private", "No schedules, no strangers"], ["Apres-ski", "Jacuzzi recovery"], ["Event-ready", "Up to 50 guests"], ["Level access", "Family-friendly"]],
   },
   pond: {
@@ -2285,7 +2286,7 @@ const sheets = {
   },
   events: {
     photoKey: "pool", hero: "grad-sunset", kicker: "Up to 50 guests", title: "Event Hosting",
-    body: "Reunion, birthday, graduation, wedding party, or corporate retreat — Blackstone Lodge's open grounds and pool area create a stunning private backdrop for events of any scale.",
+    body: "Reunion, birthday, graduation, wedding party, or corporate retreat — Black Stone Lodge's open grounds and pool area create a stunning private backdrop for events of any scale.",
     facts: [["Tables & chairs", "For up to 50 guests on request"], ["5 private acres", "Lawn games, dining, or ceremonies"], ["Pool & pond", "Natural event backdrop"], ["Inquire via Airbnb", "Arrange your setup in advance"]],
     link: "https://www.airbnb.com/rooms/1502122010464597511",
   },
@@ -2326,7 +2327,7 @@ function switchTab(tab) {
   document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tab}`));
   scrollView.scrollTop = 0;
   const activePanel = document.getElementById(`tab-${tab}`);
-  navTitle.textContent = activePanel.dataset.title || "Blackstone Lodge";
+  navTitle.textContent = activePanel.dataset.title || "BLACK STONE LODGE";
   // Hydrate any photos that were hidden until now
   hydrateAll(activePanel);
   // restart animation
@@ -2452,7 +2453,7 @@ function openGallery(i) {
    Detects if already running as installed PWA.
    ============================================================ */
 const SHARE_URL = "https://blackstonelodge.org";
-const SHARE_TITLE = "Blackstone Lodge";
+const SHARE_TITLE = "Black Stone Lodge";
 const SHARE_TEXT = "Private 5-acre NEPA retreat between Montage and Elk Mountain.";
 
 const isStandalone = window.matchMedia("(display-mode: standalone)").matches
@@ -2470,7 +2471,7 @@ function openInstallSheet() {
         ${iconHref ? `<img src="${iconHref}" alt="Blackstone Lodge"/>` : ""}
       </div>
       <div class="install-title">You're in the app!</div>
-      <div class="install-subtitle">Blackstone Lodge is installed on your home screen. Share it with friends and family.</div>
+      <div class="install-subtitle">Black Stone Lodge is installed on your home screen. Share it with friends and family.</div>
     </div>
     <div class="installed-badge">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
@@ -2486,7 +2487,7 @@ function openInstallSheet() {
       <div class="install-app-icon">
         ${iconHref ? `<img src="${iconHref}" alt="Blackstone Lodge"/>` : ""}
       </div>
-      <div class="install-title">Get Blackstone Lodge</div>
+      <div class="install-title">Get Black Stone Lodge</div>
       <div class="install-subtitle">Add to your home screen for instant access — works like a native app, no app store needed.</div>
     </div>
 
@@ -2510,7 +2511,7 @@ function openInstallSheet() {
       </div>
       <div class="step-row">
         <div class="step-num">4</div>
-        <div class="step-text">Tap <strong>"Add"</strong> — Blackstone Lodge appears on your home screen</div>
+        <div class="step-text">Tap <strong>"Add"</strong> — Black Stone Lodge appears on your home screen</div>
       </div>
     </div>
     <div class="section-footer" style="text-align:center;padding-bottom:10px;">Works on iPhone, iPad, and Android. Full-screen, no browser chrome.</div>
