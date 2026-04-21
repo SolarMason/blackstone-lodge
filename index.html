@@ -1217,7 +1217,7 @@ button.row:active, a.row:active { background-color: var(--fill-tertiary); }
         <!-- Hero -->
         <div class="hero-wrap">
           <div class="hero">
-            <img class="photo" data-src="lodge" data-w="1000" alt="BLACK STONE LODGE exterior"/>
+            <img class="photo" data-src="exterior" data-w="1000" alt="BLACK STONE LODGE exterior"/>
             <div class="hero-overlay"></div>
             <div class="hero-content">
               <div class="hero-chip"><span class="dot"></span> Available · Book direct</div>
@@ -1259,7 +1259,7 @@ button.row:active, a.row:active { background-color: var(--fill-tertiary); }
                 <path d="M7 4v8"/><path d="M17 4v8"/><path d="M7 4h10"/>
               </svg>
             </div>
-            <img class="photo feat-art" data-src="pool" data-w="600" alt="Outdoor pool"/>
+            <img class="photo feat-art" data-src="aerial" data-w="600" alt="Property aerial with pool"/>
             <div class="feat-body">
               <div class="feat-kicker">Outdoor · Private</div>
               <div class="feat-title">Pool &amp; Jacuzzi</div>
@@ -1274,7 +1274,7 @@ button.row:active, a.row:active { background-color: var(--fill-tertiary); }
                 <path d="M12 4c-2 0-4 2-4 5 0 2 2 4 4 4s4-2 4-4c0-3-2-5-4-5z"/>
               </svg>
             </div>
-            <img class="photo feat-art" data-src="pond" data-w="600" alt="Private pond and kayaks"/>
+            <img class="photo feat-art" data-src="pond" data-w="600" alt="Private pond and dock"/>
             <div class="feat-body">
               <div class="feat-kicker">Stocked · Kayaks</div>
               <div class="feat-title">Kayak Pond &amp; Dock</div>
@@ -1351,24 +1351,24 @@ button.row:active, a.row:active { background-color: var(--fill-tertiary); }
         <div class="section-header">Photos</div>
         <div class="gallery-strip" id="galleryStrip">
           <button class="gallery-tile" onclick="openGallery(0)">
-            <img class="photo" data-src="lodge" data-w="600" alt="The Lodge"/>
+            <img class="photo" data-src="exterior" data-w="600" alt="The Lodge"/>
             <span class="g-label">The Lodge</span>
           </button>
           <button class="gallery-tile" onclick="openGallery(1)">
-            <img class="photo" data-src="pool" data-w="600" alt="Pool"/>
-            <span class="g-label">Pool</span>
+            <img class="photo" data-src="aerial" data-w="600" alt="Property & Pool"/>
+            <span class="g-label">Property & Pool</span>
           </button>
           <button class="gallery-tile" onclick="openGallery(2)">
-            <img class="photo" data-src="pond" data-w="600" alt="Pond &amp; kayaks"/>
-            <span class="g-label">Pond &amp; Kayaks</span>
+            <img class="photo" data-src="pond" data-w="600" alt="Pond &amp; Dock"/>
+            <span class="g-label">Pond &amp; Dock</span>
           </button>
           <button class="gallery-tile" onclick="openGallery(3)">
-            <img class="photo" data-src="kitchen" data-w="600" alt="Kitchen"/>
+            <img class="photo" data-src="kitchen" data-w="600" alt="Chef's Kitchen"/>
             <span class="g-label">Chef's Kitchen</span>
           </button>
           <button class="gallery-tile" onclick="openGallery(4)">
-            <img class="photo" data-src="living" data-w="600" alt="Living room"/>
-            <span class="g-label">Living Room</span>
+            <img class="photo" data-src="collage" data-w="600" alt="Property overview"/>
+            <span class="g-label">Property Overview</span>
           </button>
           <button class="gallery-tile" onclick="openGallery(5)">
             <img class="photo" data-src="master" data-w="600" alt="Master suite"/>
@@ -1673,7 +1673,7 @@ button.row:active, a.row:active { background-color: var(--fill-tertiary); }
         <!-- Summary hero -->
         <div class="hero-wrap">
           <div class="hero" style="height: 320px;">
-            <img class="photo" data-src="lodge" data-w="800" alt="Blackstone Lodge"/>
+            <img class="photo" data-src="exterior" data-w="800" alt="BLACK STONE LODGE"/>
             <div class="hero-overlay"></div>
             <div class="hero-content">
               <div class="hero-chip"><span class="dot"></span> 5.0 · Superhost</div>
@@ -2245,12 +2245,12 @@ function goExploreFilter(filter) {
    ============================================================ */
 const sheets = {
   lodge: {
-    photoKey: "lodge", kicker: "Five private acres", title: "The Lodge",
+    photoKey: "exterior", kicker: "Five private acres", title: "The Lodge",
     body: "Black Stone Lodge sits on five secluded acres in Clarks Summit — a truly private sanctuary where the only neighbors are white-tailed deer and birdsong. Rare seclusion with polished comfort, perfectly positioned between Montage and Elk Mountain.",
     facts: [["5 acres", "Private grounds"], ["Zero neighbors", "Total seclusion"], ["Between mountains", "10 and 30 minutes away"], ["Up to 8 guests", "3 BR · 2 BA · loft"]],
   },
   pool: {
-    photoKey: "pool", hero: "grad-pool", kicker: "Outdoor · Private", title: "Pool & Jacuzzi",
+    photoKey: "aerial", hero: "grad-pool", kicker: "Outdoor · Private", title: "Pool & Jacuzzi",
     body: "The centerpiece of Black Stone Lodge's outdoor living. A sparkling private pool paired with a bubbling hot-tub jacuzzi — perfect for unwinding after the mountain, poolside events, or late-night stargazing soaks.",
     facts: [["Private", "No schedules, no strangers"], ["Apres-ski", "Jacuzzi recovery"], ["Event-ready", "Up to 50 guests"], ["Level access", "Family-friendly"]],
   },
@@ -2265,7 +2265,7 @@ const sheets = {
     facts: [["Full suite", "Range, oven, fridge, dishwasher"], ["Cookware", "Premium tools & bakeware"], ["Open plan", "Seats the full group"], ["Natural light", "Peaceful views"]],
   },
   living: {
-    photoKey: "living", kicker: "Open-plan · Light-filled", title: "Living Room",
+    photoKey: "collage", kicker: "Open-plan · Light-filled", title: "Living Room",
     body: "An open-plan living space that flows into the dining and kitchen areas — natural light, comfortable seating, and a smart TV for cozy nights in after the mountain.",
     facts: [["Open plan", "Flows to dining"], ["Natural light", "Warm and bright"], ["Smart TV", "Streaming included"]],
   },
@@ -2285,7 +2285,7 @@ const sheets = {
     facts: [["Desk & chair", "Comfortable all-day setup"], ["Power outlets", "Convenient access"], ["5G WiFi", "Reliable for video calls"]],
   },
   events: {
-    photoKey: "pool", hero: "grad-sunset", kicker: "Up to 50 guests", title: "Event Hosting",
+    photoKey: "aerial", hero: "grad-sunset", kicker: "Up to 50 guests", title: "Event Hosting",
     body: "Reunion, birthday, graduation, wedding party, or corporate retreat — Black Stone Lodge's open grounds and pool area create a stunning private backdrop for events of any scale.",
     facts: [["Tables & chairs", "For up to 50 guests on request"], ["5 private acres", "Lawn games, dining, or ceremonies"], ["Pool & pond", "Natural event backdrop"], ["Inquire via Airbnb", "Arrange your setup in advance"]],
     link: "https://www.airbnb.com/rooms/1502122010464597511",
@@ -2354,14 +2354,14 @@ scrollView.addEventListener("scroll", () => {
    ============================================================ */
 const PHOTO_BASE = "https://wsrv.nl/?url=";
 const photos = {
-  lodge:   "a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/2d765670-a096-45ae-bacc-71898e1b9e03.png",
-  pond:    "a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/d10aeeb3-0316-4152-b5af-277e9db36e9c.png",
-  pool:    "a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/6d362fa8-4e42-4788-9f94-6fa22ecfa757.png",
-  kitchen: "a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/e1340816-283b-445b-a08a-fea9cf5f9dc8.png",
-  living:  "a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/a1ab7ff2-cfa5-4bab-bd4e-b60a0b6dcd4a.png",
-  master:  "a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/40dc6362-4a7f-4bae-8dad-03a21ed892e5.jpeg",
-  bed2:    "a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/3f69ff3a-0a86-4b38-bad3-e4d370dd1b13.jpeg",
-  bed3:    "a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/db99c05c-0fba-476c-85ae-6d80ce4004cb.jpeg",
+  collage:  "a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/2d765670-a096-45ae-bacc-71898e1b9e03.png",
+  exterior: "a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/d10aeeb3-0316-4152-b5af-277e9db36e9c.png",
+  kitchen:  "a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/6d362fa8-4e42-4788-9f94-6fa22ecfa757.png",
+  pond:     "a0.muscache.com/im/pictures/hosting/Hosting-1502122010464597511/original/e1340816-283b-445b-a08a-fea9cf5f9dc8.png",
+  aerial:   "a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/a1ab7ff2-cfa5-4bab-bd4e-b60a0b6dcd4a.png",
+  master:   "a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/40dc6362-4a7f-4bae-8dad-03a21ed892e5.jpeg",
+  bed2:     "a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/3f69ff3a-0a86-4b38-bad3-e4d370dd1b13.jpeg",
+  bed3:     "a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjEyMjAxMDQ2NDU5NzUxMQ==/original/db99c05c-0fba-476c-85ae-6d80ce4004cb.jpeg",
 };
 function imgUrl(key, w = 600) {
   const raw = photos[key];
@@ -2443,7 +2443,7 @@ function closeSheet() {
 }
 
 /* Gallery strip taps — map tile index to the right sheet */
-const galleryMap = ["lodge", "pool", "pond", "chef", "living", "master", "bed2", "bed3"];
+const galleryMap = ["lodge", "pool", "pond", "chef", "collage", "master", "bed2", "bed3"];
 function openGallery(i) {
   openSheet(galleryMap[i] || "lodge");
 }
